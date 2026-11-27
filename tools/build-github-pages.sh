@@ -72,7 +72,6 @@ EOF
 
 cleanup() {
     cd "$ROOTDIR"
-    git restore _config.yml
     rm -f "$VERSION_CONFIG_FILE"
 }
 
@@ -83,18 +82,6 @@ git clone --depth 1 https://github.com/github/pages-gem.git
 cd pages-gem
 docker image inspect gh-pages >/dev/null 2>&1 || \
     docker build -t gh-pages --build-arg RUBY_VERSION=3.2 .
-cd $ROOTDIR
-echo -e "plugins:\n \
-        - jekyll-coffeescript\n \
-        - jekyll-default-layout\n \
-        - jekyll-gist\n \
-        - jekyll-github-metadata\n \
-        - jekyll-optional-front-matter\n \
-        - jekyll-paginate\n \
-        - jekyll-readme-index\n \
-        - jekyll-titles-from-headings\n \
-        - jekyll-relative-links\n" >> _config.yml
-cd $TEMPDIR/pages-gem
 
 docker_run_params="--rm \
     -u "$(id -u):$(id -g)" \
