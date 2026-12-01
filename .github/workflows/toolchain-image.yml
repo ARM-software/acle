@@ -1,0 +1,88 @@
+# SPDX-FileCopyrightText: Copyright 2026 Arm Limited and/or its affiliates <open-source-office@arm.com>
+# SPDX-License-Identifier: Apache-2.0
+# Build and check the ACLE toolchain on both architectures before updating GHCR.
+name: Build ACLE toolchain image
+
+on:
+  pull_request:
+    paths: &toolchain_paths
+      - tools/docker/**
+      - _config.yml
+      - .github/scripts/*toolchain*
+      - .github/workflows/toolchain-*.yml
+  push:
+    branches: [main]
+    paths: *toolchain_paths
+  schedule:
+    - cron: '27 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  IMAGE: ghcr.io/arm-software/acle-build
+
+concurrency:
+  group: acle-toolchain-${{ github.event_name == 'pull_request' && github.ref || 'publish' }}
+
+jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-26.04, ubuntu-26.04-arm]
+    runs-on: ${{ matrix.runner }}
+    steps: &build_steps
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build and check the candidate
+        id: candidate
+        env:
+          GH_TOKEN: ${{ github.event_name != 'pull_request' && github.token || '' }}
+        run: bash .github/scripts/check-toolchain-image.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: toolchain-checks-${{ runner.arch }}
+          path: ${{ runner.temp }}/toolchain-report/
+          overwrite: true
+
+  build-amd64:
+    if: &publish_on_main github.repository == 'ARM-software/acle' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-26.04
+    permissions: &build_permissions
+      contents: read
+      packages: write
+    outputs: &image_output
+      digest: ${{ steps.candidate.outputs.digest }}
+    steps: *build_steps
+
+  build-arm64:
+    if: *publish_on_main
+    runs-on: ubuntu-26.04-arm
+    permissions: *build_permissions
+    outputs: *image_output
+    steps: *build_steps
+
+  publish:
+    needs: [build-amd64, build-arm64]
+    runs-on: ubuntu-26.04-arm
+    permissions:
+      packages: write
+    steps:
+      - name: Publish the multi-architecture image
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AMD64_DIGEST: ${{ needs.build-amd64.outputs.digest }}
+          ARM64_DIGEST: ${{ needs.build-arm64.outputs.digest }}
+        run: |
+          : "${AMD64_DIGEST:?Missing amd64 image digest}" "${ARM64_DIGEST:?Missing arm64 image digest}"
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker buildx imagetools create -t "$IMAGE:latest" "$IMAGE@$AMD64_DIGEST" "$IMAGE@$ARM64_DIGEST"

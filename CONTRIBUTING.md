@@ -60,6 +60,9 @@ An additional step uses
 to check that all the links in the markdown files are resolving
 correctly.
 
+Maintainers can find the toolchain publication and security procedures in the
+[toolchain image runbook](tools/toolchain-image.md).
+
 # Branches and pull requests
 
 Use branch `main` for bug fixes, proposals, extensions, and other development

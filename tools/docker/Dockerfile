@@ -31,9 +31,18 @@ RUN sed -i '/^#/d' /opt/acle/Gemfile.lock \
     && bundle clean --force
 
 FROM ${UBUNTU_BASE}
-# The option --no-install-recommends is used to prevent apt from
-# installing the texlive-*-doc packages.
-RUN apt-get update \
+ARG APT_MIRROR
+# Prefer the runner's mirror for the TeX Live download, with the Ubuntu archive as a fallback.
+# Skip recommended packages to avoid installing the TeX Live documentation.
+RUN if [ -n "$APT_MIRROR" ]; then \
+        printf '%s\tpriority:1\nhttp://archive.ubuntu.com/ubuntu/\tpriority:2\n' "$APT_MIRROR" > /tmp/acle-mirrors.txt \
+        && sed 's|http://archive\.ubuntu\.com/ubuntu/|mirror+file:/tmp/acle-mirrors.txt|' \
+            /etc/apt/sources.list.d/ubuntu.sources > /tmp/acle-ubuntu.sources \
+        && printf '%s\n' 'Dir::Etc::sourcelist "/tmp/acle-ubuntu.sources";' 'Dir::Etc::sourceparts "-";' \
+            'Acquire::http::Timeout "30";' 'Acquire::Retries "1";' > /tmp/acle-apt.conf \
+        && export APT_CONFIG=/tmp/acle-apt.conf; \
+    fi \
+    && apt-get update \
     && DEBIAN_FRONTEND="noninteractive" \
 	apt-get install -y --no-install-recommends \
     ca-certificates \
@@ -53,7 +62,8 @@ RUN apt-get update \
     texlive-fonts-recommended \
     texlive-latex-base \
     texlive-latex-extra \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -rf /var/lib/apt/lists/* \
+    && rm -f /tmp/acle-mirrors.txt /tmp/acle-ubuntu.sources /tmp/acle-apt.conf
 
 ENV BUNDLE_GEMFILE=/opt/acle/Gemfile \
     BUNDLE_PATH=/opt/acle/bundle \
