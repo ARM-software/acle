@@ -10293,7 +10293,7 @@ Load-Acquire RCpc Octaword.
 ```
 
 `ptr` should be aligned to 32 bytes if alignment is checked. The Effective
-SVE vector length must be atleast 256 bits.
+SVE vector length must be at least 256 bits.
 
 #### STLRO
 
@@ -10308,7 +10308,7 @@ Store-release Octaword.
 ```
 
 `ptr` should be aligned to 32 bytes if alignment is checked. The Effective
-SVE vector length must be atleast 256 bits.
+SVE vector length must be at least 256 bits.
 
 # SME language extensions and intrinsics
 
