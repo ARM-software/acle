@@ -10292,7 +10292,8 @@ Load-Acquire RCpc Octaword.
    svint8_t svldapro(const int8_t *ptr);
 ```
 
-`ptr` should be aligned to 32 bytes if alignment is checked. The Effective SVE vector length must be atleast 256 bits.
+`ptr` should be aligned to 32 bytes if alignment is checked. The Effective
+SVE vector length must be atleast 256 bits.
 
 #### STLRO
 
@@ -10306,7 +10307,8 @@ Store-release Octaword.
 
 ```
 
-`ptr` should be aligned to 32 bytes if alignment is checked. The Effective SVE vector length must be atleast 256 bits.
+`ptr` should be aligned to 32 bytes if alignment is checked. The Effective
+SVE vector length must be atleast 256 bits.
 
 # SME language extensions and intrinsics
 
