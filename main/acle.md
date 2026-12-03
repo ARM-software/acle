@@ -2680,9 +2680,9 @@ be found in [[BA]](#BA).
 | **Tag no.**              | **Tag**                      | **Predefined macro**              |
 | ------------------------ | ---------------------------- | --------------------------------- |
 | 6                        | `Tag_CPU_arch`               | `__ARM_ARCH`, `__ARM_FEATURE_DSP` |
-| 7                        | `Tag_CPU_arch_profile`       | `__ARM_PROFILE`                   |
+| 7                        | `Tag_CPU_arch_profile`       | `__ARM_ARCH_PROFILE`              |
 | 8                        | `Tag_ARM_ISA_use`            | `__ARM_ISA_ARM`                   |
-| 9                        | `Tag_THUMB_ISA_use`          | `__ARM_ISA_THUMB`                 |
+| 9                        | `Tag_THUMB_ISA_use`          | `__ARM_ARCH_ISA_THUMB`            |
 | 11                       | `Tag_WMMX_arch`              | `__ARM_WMMX`                      |
 | 18                       | `Tag_ABI_PCS_wchar_t`        | `__ARM_SIZEOF_WCHAR_T`            |
 | 20                       | `Tag_ABI_FP_denormal`        |                                   |
@@ -4219,7 +4219,7 @@ with the RBIT instruction.
 
   /* Count trailing zeroes */
   inline unsigned int count_trail(uint32_t x) {
-  #if (__ARM_ARCH >= 6 && __ARM_ISA_THUMB >= 2) || __ARM_ARCH >= 7
+  #if (__ARM_ARCH >= 6 && __ARM_ARCH_ISA_THUMB >= 2) || __ARM_ARCH >= 7
   /* RBIT is available */
     return __clz(__rbit(x));
   #else
