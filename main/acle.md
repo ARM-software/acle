@@ -179,6 +179,8 @@ See [Changelog for year 2026](#changelog-for-year-2026).
   extension whereby type attributes can be inherited between subsequent
   duplicate decls.
 * Added feature test macro `__ARM_FEATURE_LSCP` for FEAT_LSCP.
+* Added [**Alpha**](#support-levels) support for SVE LRCPC octaword load/store(FEAT_SVE_LRCPC)
+  intrinsics.
 
 ### Legacy changelog
 
@@ -1849,6 +1851,10 @@ For convenience these are shown below:
 The `__ARM_FEATURE_RCPC` macro can only be implemented in the AArch64
 execution state.
 
+`__ARM_FEATURE_SVE_LRCPC` is defined to 1 if the FEAT_SVE_LRCPC instructions
+are available and if the associated [ACLE features]
+(#sme-language-extensions-and-intrinsics) are supported.
+
 ### 128-bit system registers
 
 If the `MRRS` and `MSRR` instructions are supported, `__ARM_FEATURE_SYSREG128`
@@ -2812,6 +2818,7 @@ be found in [[BA]](#BA).
 | [`__ARM_FEATURE_SVE2p1`](#sve2)                                                                                                                         | SVE version 2.1 (FEAT_SVE2p1)
 | [`__ARM_FEATURE_SVE2p2`](#sve2)                                                                                                                         | SVE version 2.2 (FEAT_SVE2p2)
 | [`__ARM_FEATURE_SVE2p3`](#sve2)                                                                                                                         | SVE version 2.3 (FEAT_SVE2p3)
+| [`__ARM_FEATURE_SVE_LRCPC`](#RCPC)                                                                                                                      | SVE RCPC octaword load/store extension                                                             | 1           |
 | [`__ARM_FEATURE_SYSREG128`](#bit-system-registers)                                                                                                      | Support for 128-bit system registers (FEAT_SYSREG128)                                              | 1           |
 | [`__ARM_FEATURE_UNALIGNED`](#unaligned-access-supported-in-hardware)                                                                                    | Hardware support for unaligned access                                                              | 1           |
 | [`__ARM_FP`](#hardware-floating-point)                                                                                                                  | Hardware floating-point                                                                            | 1           |
@@ -10265,6 +10272,41 @@ Multi-vector 128-bit polynomial multiply long instructions.
   svuint64x2_t svpmlal_pair[_u64_x2](svuint64x2_t zda, svuint64_t zn, svuint64_t zm);
   svuint64x2_t svpmlal_pair[_n_u64_x2](svuint64x2_t zda, svuint64_t zn, uint64_t zm);
   ```
+
+### SVE2.3 RCpc Load/Store instruction intrinsics
+
+This section is in [**Alpha** state](#support-levels) and might change or
+be extended in the future.
+
+The intrinsics in this section are available when `__ARM_FEATURE_SVE_LRCPC`
+is defined to 1.
+
+#### LDAPRO
+
+Load-Acquire RCpc Octaword.
+
+```c
+   // Variants are also available for:
+   // _u8, _u16, _s16, _u32, _s32, _u64, _s64
+   // _mf8, _bf16, _f16, _f32, _f64
+   svint8_t svldapro(const int8_t *ptr);
+```
+
+`ptr` should be aligned to 32 bytes if alignment is checked. The Effective SVE vector length must be atleast 256 bits.
+
+#### STLRO
+
+Store-release Octaword.
+
+```c
+   // Variants are also available for:
+   // _u8, _u16, _s16, _u32, _s32, _u64, _s64
+   // _mf8, _bf16, _f16, _f32, _f64
+   void svstlro(uint8_t *ptr, svint8_t data);
+
+```
+
+`ptr` should be aligned to 32 bytes if alignment is checked. The Effective SVE vector length must be atleast 256 bits.
 
 # SME language extensions and intrinsics
 
