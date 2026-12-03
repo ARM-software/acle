@@ -1497,7 +1497,7 @@ undefined macros expand to 0 in preprocessor expressions, so a
 comparison such as:
 
 ``` c
-  #if __ARM_ARCH >= 7
+  #if __ARM_64BIT_STATE
 ```
 
 will have the expected effect of evaluating to false if the macro is not
@@ -1555,16 +1555,10 @@ required to change the settings of architectural feature test macros.
 `__ARM_ARCH` is defined as an integer value indicating the current Arm
 instruction set architecture (for example 7 for the Arm v7-A architecture
 implemented by Cortex-A8 or the Armv7-M architecture implemented by
-Cortex-M3 or 8 for the Armv8-A architecture implemented by Cortex-A57).
-Armv8.1-A [[ARMARMv81]](#ARMARMv81) onwards, the value of `__ARM_ARCH` is scaled up to
-include minor versions. The formula to calculate the value of
-`__ARM_ARCH` from Armv8.1-A [[ARMARMv81]](#ARMARMv81) onwards is given by the following
-formula:
+Cortex-M3, 8 for the Armv8-A architecture implemented by Cortex-A57, 9 for
+the Armv9-A Architecture implemented by Neoverse-V1).
 
-> For an Arm architecture ArmvX.Y, `__ARM_ARCH` = X * 100 + Y.
-> For example, for Armv8.1 `__ARM_ARCH` = 801.
-
-Since ACLE only supports the Arm architecture, this macro would always
+Since ACLE only supports the Arm architecture, this macro should always
 be defined in an ACLE implementation.
 
 Note that the `__ARM_ARCH` macro is defined even for cores which only
@@ -2683,9 +2677,9 @@ be found in [[BA]](#BA).
 | **Tag no.**              | **Tag**                      | **Predefined macro**              |
 | ------------------------ | ---------------------------- | --------------------------------- |
 | 6                        | `Tag_CPU_arch`               | `__ARM_ARCH`, `__ARM_FEATURE_DSP` |
-| 7                        | `Tag_CPU_arch_profile`       | `__ARM_PROFILE`                   |
+| 7                        | `Tag_CPU_arch_profile`       | `__ARM_ARCH_PROFILE`                   |
 | 8                        | `Tag_ARM_ISA_use`            | `__ARM_ISA_ARM`                   |
-| 9                        | `Tag_THUMB_ISA_use`          | `__ARM_ISA_THUMB`                 |
+| 9                        | `Tag_THUMB_ISA_use`          | `__ARM_ARCH_ISA_THUMB`                 |
 | 11                       | `Tag_WMMX_arch`              | `__ARM_WMMX`                      |
 | 18                       | `Tag_ABI_PCS_wchar_t`        | `__ARM_SIZEOF_WCHAR_T`            |
 | 20                       | `Tag_ABI_FP_denormal`        |                                   |
@@ -2708,7 +2702,7 @@ be found in [[BA]](#BA).
 | [`__ARM_ACLE`](#testing-for-arm-c-language-extensions)                                                                                                  | Indicates ACLE implemented                                                                         | 101         |
 | [`__ARM_ALIGN_MAX_PWR`](#alignment-of-static-objects)                                                                                                   | Log of maximum alignment of static object                                                          | 20          |
 | [`__ARM_ALIGN_MAX_STACK_PWR`](#alignment-of-stack-objects)                                                                                              | Log of maximum alignment of stack object                                                           | 3           |
-| [`__ARM_ARCH`](#arm-architecture-level)                                                                                                                 | Arm architecture level                                                                             | 7           |
+| [`__ARM_ARCH`](#arm-architecture-level)                                                                                                                 | Arm architecture level                                           | 7           |
 | [`__ARM_ARCH_ISA_A64`](#instruction-set-architecture-a32t32a64)                                                                                         | AArch64 ISA present                                                                                | 1           |
 | [`__ARM_ARCH_ISA_ARM`](#instruction-set-architecture-a32t32a64)                                                                                         | Arm instruction set present                                                                        | 1           |
 | [`__ARM_ARCH_ISA_THUMB`](#instruction-set-architecture-a32t32a64)                                                                                       | T32 instruction set present                                                                        | 2           |
@@ -4222,7 +4216,7 @@ with the RBIT instruction.
 
   /* Count trailing zeroes */
   inline unsigned int count_trail(uint32_t x) {
-  #if (__ARM_ARCH >= 6 && __ARM_ISA_THUMB >= 2) || __ARM_ARCH >= 7
+  #if (__ARM_ARCH >= 6 && __ARM_ARCH_ISA_THUMB >= 2) || __ARM_ARCH >= 7
   /* RBIT is available */
     return __clz(__rbit(x));
   #else
