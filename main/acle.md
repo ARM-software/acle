@@ -181,7 +181,6 @@ See [Changelog for year 2026](#changelog-for-year-2026).
 * Added feature test macro `__ARM_FEATURE_LSCP` for FEAT_LSCP.
 * Extended `__ARM_FEATURE_ATOMICS` to distinguish FEAT_LSE and FEAT_LSE2.
 
-
 ### Legacy changelog
 
 The changes between legacy releases were as follows:
