@@ -3832,6 +3832,16 @@ The intrinsics in this section are guarded by the macro ``__ARM_NEON``.
 
 #### Non-temporal pair
 
+These intrinsics load two 128-bit Neon vectors. The memory access is not
+guaranteed to be single-copy atomic. See “Alignment of data accesses” in
+[[ARMARMv8]](#ARMARMv8) for the alignment and atomicity behavior of
+unaligned accesses to Normal memory.
+
+A non-temporal pair load does not preserve the usual ordering provided by
+an address dependency on an earlier read. Do not rely on that dependency
+alone to order the accesses; see “Load/store non-temporal pair” in
+[[ARMARMv8]](#ARMARMv8).
+
 
 | Intrinsic                                                                                                                                                                                                                                                                                                  | Argument preparation                                                                                                                        | AArch64 Instruction             | Result                                                                                                              | Supported architectures   |
 |------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------|---------------------------------------------------------------------------------------------------------------------|---------------------------|
@@ -4329,6 +4339,16 @@ The intrinsics in this section are guarded by the macro ``__ARM_NEON``.
 ### Store
 
 #### Non-temporal pair
+
+These intrinsics store two 128-bit Neon vectors. The memory access is not
+guaranteed to be single-copy atomic. See “Alignment of data accesses” in
+[[ARMARMv8]](#ARMARMv8) for the alignment and atomicity behavior of
+unaligned accesses to Normal memory.
+
+A non-temporal pair store does not preserve the usual ordering provided by
+an address dependency on an earlier read. Do not rely on that dependency
+alone to order the accesses; see “Load/store non-temporal pair” in
+[[ARMARMv8]](#ARMARMv8).
 
 | Intrinsic | Argument preparation | AArch64 Instruction | Result | Supported architectures |
 |-----------|----------------------|---------------------|--------|-------------------------|
