@@ -10289,7 +10289,7 @@ Load-Acquire RCpc Octaword.
    // Variants are also available for:
    // _u8, _u16, _s16, _u32, _s32, _u64, _s64
    // _mf8, _bf16, _f16, _f32, _f64
-   svint8_t svldapro(const int8_t *ptr);
+   svint8_t svldapro[_s8](const int8_t *ptr);
 ```
 
 `ptr` should be aligned to 32 bytes if alignment is checked. The Effective
@@ -10303,7 +10303,7 @@ Store-release Octaword.
    // Variants are also available for:
    // _u8, _u16, _s16, _u32, _s32, _u64, _s64
    // _mf8, _bf16, _f16, _f32, _f64
-   void svstlro(uint8_t *ptr, svint8_t data);
+   void svstlro[_s8](uint8_t *ptr, svint8_t data);
 
 ```
 
