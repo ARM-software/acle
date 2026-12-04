@@ -5,23 +5,72 @@
 # We use an Ubuntu Long Term Support (LTS) release to limit major updates
 # in the tools used to build the specification to avoid changes in the
 # appearance of the PDFs.
-FROM ubuntu:26.04
-ENV DEBIAN_FRONTEND="noninteractive"
-# The option --no-install-recommends is used to prevent apt from
-# installing the texlive-*-doc packages.
+ARG UBUNTU_BASE=ubuntu:26.04
+
+FROM ${UBUNTU_BASE} AS gems
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends \
-    texlive-latex-base \
-    texlive-fonts-recommended \
-    texlive-fonts-extra \
-    texlive-latex-extra \
-    lmodern \
-    pandoc \
-    python3 \
-    python3-tabulate \
-    python3-packaging \
-    librsvg2-bin \
+    && DEBIAN_FRONTEND="noninteractive" \
+	apt-get install -y --no-install-recommends \
+    build-essential \
+    ca-certificates \
+    libffi-dev \
+    libgmp-dev \
+    libssl-dev \
+    libyaml-dev \
+    ruby \
+    ruby-bundler \
+    ruby-dev \
     && rm -rf /var/lib/apt/lists/*
 
+ENV BUNDLE_GEMFILE=/opt/acle/Gemfile \
+    BUNDLE_PATH=/opt/acle/bundle \
+    BUNDLE_FROZEN=true
+COPY Gemfile Gemfile.lock /opt/acle/
+RUN sed -i '/^#/d' /opt/acle/Gemfile.lock \
+    && bundle install \
+    && bundle clean --force
+
+FROM ${UBUNTU_BASE}
+ARG APT_MIRROR
+# Prefer the runner's mirror for the TeX Live download, with the Ubuntu archive as a fallback.
+# Skip recommended packages to avoid installing the TeX Live documentation.
+RUN if [ -n "$APT_MIRROR" ]; then \
+        printf '%s\tpriority:1\nhttp://archive.ubuntu.com/ubuntu/\tpriority:2\n' "$APT_MIRROR" > /tmp/acle-mirrors.txt \
+        && sed 's|http://archive\.ubuntu\.com/ubuntu/|mirror+file:/tmp/acle-mirrors.txt|' \
+            /etc/apt/sources.list.d/ubuntu.sources > /tmp/acle-ubuntu.sources \
+        && printf '%s\n' 'Dir::Etc::sourcelist "/tmp/acle-ubuntu.sources";' 'Dir::Etc::sourceparts "-";' \
+            'Acquire::http::Timeout "30";' 'Acquire::Retries "1";' > /tmp/acle-apt.conf \
+        && export APT_CONFIG=/tmp/acle-apt.conf; \
+    fi \
+    && apt-get update \
+    && DEBIAN_FRONTEND="noninteractive" \
+	apt-get install -y --no-install-recommends \
+    ca-certificates \
+    git \
+    libffi8 \
+    librsvg2-bin \
+    libstdc++6 \
+    lmodern \
+    openssh-client \
+    pandoc \
+    python3 \
+    python3-packaging \
+    python3-tabulate \
+    ruby \
+    ruby-bundler \
+    texlive-fonts-extra \
+    texlive-fonts-recommended \
+    texlive-latex-base \
+    texlive-latex-extra \
+    && rm -rf /var/lib/apt/lists/* \
+    && rm -f /tmp/acle-mirrors.txt /tmp/acle-ubuntu.sources /tmp/acle-apt.conf
+
+ENV BUNDLE_GEMFILE=/opt/acle/Gemfile \
+    BUNDLE_PATH=/opt/acle/bundle \
+    BUNDLE_FROZEN=true
+COPY --from=gems /opt/acle /opt/acle
 COPY entrypoint.sh /entrypoint.sh
-ENTRYPOINT ["/entrypoint.sh"]
+
+WORKDIR /src
+USER ubuntu
+CMD ["bash"]

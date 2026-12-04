@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: Copyright 2026 Arm Limited and/or its affiliates <open-source-office@arm.com>
+# SPDX-License-Identifier: Apache-2.0
+# Report newly disclosed High and Critical issues without changing the published image.
+name: Scan published ACLE toolchain image
+
+on:
+  schedule:
+    - cron: '43 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  scan:
+    if: github.repository == 'ARM-software/acle' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-26.04-arm
+    env:
+      IMAGE: ghcr.io/arm-software/acle-build
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Scan the approved image on both platforms
+        run: |
+          digest=$(docker buildx imagetools inspect "$IMAGE:latest" | awk '/^Digest:/ {print $2}')
+          [[ $digest =~ ^sha256:[0-9a-f]{64}$ ]]
+          echo "Published digest: \`$digest\`" >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p reports
+          scanner_failed=false
+          for arch in amd64 arm64; do
+            if ! bash .github/scripts/scan-toolchain.sh "reports/$arch.json" --platform "linux/$arch" "$IMAGE@$digest"; then
+              echo "::error::Could not complete the $arch scan; retry before treating the result as clean."
+              scanner_failed=true
+            fi
+          done
+          if [[ $scanner_failed == true ]]; then exit 1; fi
+          if ! jq -se '[.[].Results[]?.Vulnerabilities[]?] | length == 0' reports/*.json; then
+            echo "::error::High or Critical vulnerabilities reported. See the toolchain maintainer runbook (tools/toolchain-image.md)."
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: published-image-security-scan
+          path: reports/
