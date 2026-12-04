@@ -3834,25 +3834,26 @@ The intrinsics in this section are guarded by the macro ``__ARM_NEON``.
 
 #### Unprivileged pair
 
-The proposed FEAT_LSUI AArch64 intrinsics expose LDTP and STTP for two 128-bit SIMD&FP registers.
+These intrinsics load two 128-bit Neon vectors. The memory access is not
+guaranteed to be single-copy atomic. See “Alignment of data accesses” in
+[[ARMARMv8]](#ARMARMv8) for the alignment and atomicity behavior of
+unaligned accesses to Normal memory.
 
 | Intrinsic | Argument preparation | AArch64 Instruction | Result | Supported architectures |
 |---|---|---|---|---|
-| `int8x16x2_t vldtq_s8_x2(int8_t const *ptr)` | `ptr -> Xn` | `LDTP Qt1,Qt2,[Xn]` | `Qt1/Qt2 -> result.val[0]/result.val[1]` | `A64` |
-| `int16x8x2_t vldtq_s16_x2(int16_t const *ptr)` | `ptr -> Xn` | `LDTP Qt1,Qt2,[Xn]` | `Qt1/Qt2 -> result.val[0]/result.val[1]` | `A64` |
-| `int32x4x2_t vldtq_s32_x2(int32_t const *ptr)` | `ptr -> Xn` | `LDTP Qt1,Qt2,[Xn]` | `Qt1/Qt2 -> result.val[0]/result.val[1]` | `A64` |
-| `int64x2x2_t vldtq_s64_x2(int64_t const *ptr)` | `ptr -> Xn` | `LDTP Qt1,Qt2,[Xn]` | `Qt1/Qt2 -> result.val[0]/result.val[1]` | `A64` |
-| `uint8x16x2_t vldtq_u8_x2(uint8_t const *ptr)` | `ptr -> Xn` | `LDTP Qt1,Qt2,[Xn]` | `Qt1/Qt2 -> result.val[0]/result.val[1]` | `A64` |
-| `uint16x8x2_t vldtq_u16_x2(uint16_t const *ptr)` | `ptr -> Xn` | `LDTP Qt1,Qt2,[Xn]` | `Qt1/Qt2 -> result.val[0]/result.val[1]` | `A64` |
-| `uint32x4x2_t vldtq_u32_x2(uint32_t const *ptr)` | `ptr -> Xn` | `LDTP Qt1,Qt2,[Xn]` | `Qt1/Qt2 -> result.val[0]/result.val[1]` | `A64` |
-| `uint64x2x2_t vldtq_u64_x2(uint64_t const *ptr)` | `ptr -> Xn` | `LDTP Qt1,Qt2,[Xn]` | `Qt1/Qt2 -> result.val[0]/result.val[1]` | `A64` |
-| `float16x8x2_t vldtq_f16_x2(float16_t const *ptr)` | `ptr -> Xn` | `LDTP Qt1,Qt2,[Xn]` | `Qt1/Qt2 -> result.val[0]/result.val[1]` | `A64` |
-| `bfloat16x8x2_t vldtq_bf16_x2(bfloat16_t const *ptr)` | `ptr -> Xn` | `LDTP Qt1,Qt2,[Xn]` | `Qt1/Qt2 -> result.val[0]/result.val[1]` | `A64` |
-| `float32x4x2_t vldtq_f32_x2(float32_t const *ptr)` | `ptr -> Xn` | `LDTP Qt1,Qt2,[Xn]` | `Qt1/Qt2 -> result.val[0]/result.val[1]` | `A64` |
-| `float64x2x2_t vldtq_f64_x2(float64_t const *ptr)` | `ptr -> Xn` | `LDTP Qt1,Qt2,[Xn]` | `Qt1/Qt2 -> result.val[0]/result.val[1]` | `A64` |
-| `mfloat8x16x2_t vldtq_mf8_x2(mfloat8_t const *ptr)` | `ptr -> Xn` | `LDTP Qt1,Qt2,[Xn]` | `Qt1/Qt2 -> result.val[0]/result.val[1]` | `A64` |
-
-The architectural signed immediate is not exposed by this pointer-only API; normal compiler address formation may be used when an offset is needed.
+| `int8x16x2_t vldtq_s8_x2(void const *ptr)` | `ptr -> Xn` | `LDTP Qt1,Qt2,[Xn]` | `Qt1/Qt2 -> result.val[0]/result.val[1]` | `A64` |
+| `int16x8x2_t vldtq_s16_x2(void const *ptr)` | `ptr -> Xn` | `LDTP Qt1,Qt2,[Xn]` | `Qt1/Qt2 -> result.val[0]/result.val[1]` | `A64` |
+| `int32x4x2_t vldtq_s32_x2(void const *ptr)` | `ptr -> Xn` | `LDTP Qt1,Qt2,[Xn]` | `Qt1/Qt2 -> result.val[0]/result.val[1]` | `A64` |
+| `int64x2x2_t vldtq_s64_x2(void const *ptr)` | `ptr -> Xn` | `LDTP Qt1,Qt2,[Xn]` | `Qt1/Qt2 -> result.val[0]/result.val[1]` | `A64` |
+| `uint8x16x2_t vldtq_u8_x2(void const *ptr)` | `ptr -> Xn` | `LDTP Qt1,Qt2,[Xn]` | `Qt1/Qt2 -> result.val[0]/result.val[1]` | `A64` |
+| `uint16x8x2_t vldtq_u16_x2(void const *ptr)` | `ptr -> Xn` | `LDTP Qt1,Qt2,[Xn]` | `Qt1/Qt2 -> result.val[0]/result.val[1]` | `A64` |
+| `uint32x4x2_t vldtq_u32_x2(void const *ptr)` | `ptr -> Xn` | `LDTP Qt1,Qt2,[Xn]` | `Qt1/Qt2 -> result.val[0]/result.val[1]` | `A64` |
+| `uint64x2x2_t vldtq_u64_x2(void const *ptr)` | `ptr -> Xn` | `LDTP Qt1,Qt2,[Xn]` | `Qt1/Qt2 -> result.val[0]/result.val[1]` | `A64` |
+| `float16x8x2_t vldtq_f16_x2(void const *ptr)` | `ptr -> Xn` | `LDTP Qt1,Qt2,[Xn]` | `Qt1/Qt2 -> result.val[0]/result.val[1]` | `A64` |
+| `bfloat16x8x2_t vldtq_bf16_x2(void const *ptr)` | `ptr -> Xn` | `LDTP Qt1,Qt2,[Xn]` | `Qt1/Qt2 -> result.val[0]/result.val[1]` | `A64` |
+| `float32x4x2_t vldtq_f32_x2(void const *ptr)` | `ptr -> Xn` | `LDTP Qt1,Qt2,[Xn]` | `Qt1/Qt2 -> result.val[0]/result.val[1]` | `A64` |
+| `float64x2x2_t vldtq_f64_x2(void const *ptr)` | `ptr -> Xn` | `LDTP Qt1,Qt2,[Xn]` | `Qt1/Qt2 -> result.val[0]/result.val[1]` | `A64` |
+| `mfloat8x16x2_t vldtq_mf8_x2(void const *ptr)` | `ptr -> Xn` | `LDTP Qt1,Qt2,[Xn]` | `Qt1/Qt2 -> result.val[0]/result.val[1]` | `A64` |
 
 #### Stride
 
@@ -4335,21 +4336,26 @@ The architectural signed immediate is not exposed by this pointer-only API; norm
 
 #### Unprivileged pair
 
+These intrinsics store two 128-bit Neon vectors. The memory access is not
+guaranteed to be single-copy atomic. See “Alignment of data accesses” in
+[[ARMARMv8]](#ARMARMv8) for the alignment and atomicity behavior of
+unaligned accesses to Normal memory.
+
 | Intrinsic | Argument preparation | AArch64 Instruction | Result | Supported architectures |
 |---|---|---|---|---|
-| `void vsttq_s8_x2(int8_t *ptr, int8x16x2_t val)` | `val.val[0]/val.val[1] -> Qt1/Qt2`<br>`ptr -> Xn` | `STTP Qt1,Qt2,[Xn]` |  | `A64` |
-| `void vsttq_s16_x2(int16_t *ptr, int16x8x2_t val)` | `val.val[0]/val.val[1] -> Qt1/Qt2`<br>`ptr -> Xn` | `STTP Qt1,Qt2,[Xn]` |  | `A64` |
-| `void vsttq_s32_x2(int32_t *ptr, int32x4x2_t val)` | `val.val[0]/val.val[1] -> Qt1/Qt2`<br>`ptr -> Xn` | `STTP Qt1,Qt2,[Xn]` |  | `A64` |
-| `void vsttq_s64_x2(int64_t *ptr, int64x2x2_t val)` | `val.val[0]/val.val[1] -> Qt1/Qt2`<br>`ptr -> Xn` | `STTP Qt1,Qt2,[Xn]` |  | `A64` |
-| `void vsttq_u8_x2(uint8_t *ptr, uint8x16x2_t val)` | `val.val[0]/val.val[1] -> Qt1/Qt2`<br>`ptr -> Xn` | `STTP Qt1,Qt2,[Xn]` |  | `A64` |
-| `void vsttq_u16_x2(uint16_t *ptr, uint16x8x2_t val)` | `val.val[0]/val.val[1] -> Qt1/Qt2`<br>`ptr -> Xn` | `STTP Qt1,Qt2,[Xn]` |  | `A64` |
-| `void vsttq_u32_x2(uint32_t *ptr, uint32x4x2_t val)` | `val.val[0]/val.val[1] -> Qt1/Qt2`<br>`ptr -> Xn` | `STTP Qt1,Qt2,[Xn]` |  | `A64` |
-| `void vsttq_u64_x2(uint64_t *ptr, uint64x2x2_t val)` | `val.val[0]/val.val[1] -> Qt1/Qt2`<br>`ptr -> Xn` | `STTP Qt1,Qt2,[Xn]` |  | `A64` |
-| `void vsttq_f16_x2(float16_t *ptr, float16x8x2_t val)` | `val.val[0]/val.val[1] -> Qt1/Qt2`<br>`ptr -> Xn` | `STTP Qt1,Qt2,[Xn]` |  | `A64` |
-| `void vsttq_bf16_x2(bfloat16_t *ptr, bfloat16x8x2_t val)` | `val.val[0]/val.val[1] -> Qt1/Qt2`<br>`ptr -> Xn` | `STTP Qt1,Qt2,[Xn]` |  | `A64` |
-| `void vsttq_f32_x2(float32_t *ptr, float32x4x2_t val)` | `val.val[0]/val.val[1] -> Qt1/Qt2`<br>`ptr -> Xn` | `STTP Qt1,Qt2,[Xn]` |  | `A64` |
-| `void vsttq_f64_x2(float64_t *ptr, float64x2x2_t val)` | `val.val[0]/val.val[1] -> Qt1/Qt2`<br>`ptr -> Xn` | `STTP Qt1,Qt2,[Xn]` |  | `A64` |
-| `void vsttq_mf8_x2(mfloat8_t *ptr, mfloat8x16x2_t val)` | `val.val[0]/val.val[1] -> Qt1/Qt2`<br>`ptr -> Xn` | `STTP Qt1,Qt2,[Xn]` |  | `A64` |
+| `void vsttq_s8_x2(void *ptr, int8x16x2_t val)` | `val.val[0]/val.val[1] -> Qt1/Qt2`<br>`ptr -> Xn` | `STTP Qt1,Qt2,[Xn]` |  | `A64` |
+| `void vsttq_s16_x2(void *ptr, int16x8x2_t val)` | `val.val[0]/val.val[1] -> Qt1/Qt2`<br>`ptr -> Xn` | `STTP Qt1,Qt2,[Xn]` |  | `A64` |
+| `void vsttq_s32_x2(void *ptr, int32x4x2_t val)` | `val.val[0]/val.val[1] -> Qt1/Qt2`<br>`ptr -> Xn` | `STTP Qt1,Qt2,[Xn]` |  | `A64` |
+| `void vsttq_s64_x2(void *ptr, int64x2x2_t val)` | `val.val[0]/val.val[1] -> Qt1/Qt2`<br>`ptr -> Xn` | `STTP Qt1,Qt2,[Xn]` |  | `A64` |
+| `void vsttq_u8_x2(void *ptr, uint8x16x2_t val)` | `val.val[0]/val.val[1] -> Qt1/Qt2`<br>`ptr -> Xn` | `STTP Qt1,Qt2,[Xn]` |  | `A64` |
+| `void vsttq_u16_x2(void *ptr, uint16x8x2_t val)` | `val.val[0]/val.val[1] -> Qt1/Qt2`<br>`ptr -> Xn` | `STTP Qt1,Qt2,[Xn]` |  | `A64` |
+| `void vsttq_u32_x2(void *ptr, uint32x4x2_t val)` | `val.val[0]/val.val[1] -> Qt1/Qt2`<br>`ptr -> Xn` | `STTP Qt1,Qt2,[Xn]` |  | `A64` |
+| `void vsttq_u64_x2(void *ptr, uint64x2x2_t val)` | `val.val[0]/val.val[1] -> Qt1/Qt2`<br>`ptr -> Xn` | `STTP Qt1,Qt2,[Xn]` |  | `A64` |
+| `void vsttq_f16_x2(void *ptr, float16x8x2_t val)` | `val.val[0]/val.val[1] -> Qt1/Qt2`<br>`ptr -> Xn` | `STTP Qt1,Qt2,[Xn]` |  | `A64` |
+| `void vsttq_bf16_x2(void *ptr, bfloat16x8x2_t val)` | `val.val[0]/val.val[1] -> Qt1/Qt2`<br>`ptr -> Xn` | `STTP Qt1,Qt2,[Xn]` |  | `A64` |
+| `void vsttq_f32_x2(void *ptr, float32x4x2_t val)` | `val.val[0]/val.val[1] -> Qt1/Qt2`<br>`ptr -> Xn` | `STTP Qt1,Qt2,[Xn]` |  | `A64` |
+| `void vsttq_f64_x2(void *ptr, float64x2x2_t val)` | `val.val[0]/val.val[1] -> Qt1/Qt2`<br>`ptr -> Xn` | `STTP Qt1,Qt2,[Xn]` |  | `A64` |
+| `void vsttq_mf8_x2(void *ptr, mfloat8x16x2_t val)` | `val.val[0]/val.val[1] -> Qt1/Qt2`<br>`ptr -> Xn` | `STTP Qt1,Qt2,[Xn]` |  | `A64` |
 
 #### Stride
 
