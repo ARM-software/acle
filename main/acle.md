@@ -1498,7 +1498,7 @@ undefined macros expand to 0 in preprocessor expressions, so a
 comparison such as:
 
 ``` c
-  #if __ARM_ARCH >= 7
+  #if __ARM_64BIT_STATE
 ```
 
 will have the expected effect of evaluating to false if the macro is not
@@ -1553,23 +1553,16 @@ required to change the settings of architectural feature test macros.
 
 ### Arm architecture level
 
-`__ARM_ARCH` is defined as an integer value indicating the current Arm
-instruction set architecture (for example 7 for the Arm v7-A architecture
-implemented by Cortex-A8 or the Armv7-M architecture implemented by
-Cortex-M3 or 8 for the Armv8-A architecture implemented by Cortex-A57).
-Armv8.1-A [[ARMARMv81]](#ARMARMv81) onwards, the value of `__ARM_ARCH` is scaled up to
-include minor versions. The formula to calculate the value of
-`__ARM_ARCH` from Armv8.1-A [[ARMARMv81]](#ARMARMv81) onwards is given by the following
-formula:
+`__ARM_ARCH` is deprecated. It is retained for compatibility with existing
+code.  For targets implementing Armv8.x-A or an earlier  architecture,
+it is defined as an integer identifying the Arm  architecture level, for
+example 7 for Armv7-A or Armv7-M, and 8 for  Armv8-A.
 
-> For an Arm architecture ArmvX.Y, `__ARM_ARCH` = X * 100 + Y.
-> For example, for Armv8.1 `__ARM_ARCH` = 801.
+It must not be used to distinguish architectures later than Armv8.x.
+Programs should use the relevant feature-test macros instead.
+For compatibility, an implementation targeting an architecture later than
+Armv8.x-A may define `__ARM_ARCH` as 8.
 
-Since ACLE only supports the Arm architecture, this macro would always
-be defined in an ACLE implementation.
-
-Note that the `__ARM_ARCH` macro is defined even for cores which only
-support the T32 instruction set.
 
 ### Instruction set architecture (A32/T32/A64)
 
@@ -1595,12 +1588,7 @@ AArch64.
 `__ARM_ARCH_PROFILE` is defined to be one of the char literals
 `'A'`, `'R'`, `'M'` or `'S'`, or unset, according to the
 architectural profile of the target. `'S'` indicates the common
-subset of the A and R profiles. The common subset of the A, R and M
-profiles is indicated by
-
-``` c
-  __ARM_ARCH == 7 && !defined (__ARM_ARCH_PROFILE)
-```
+subset of the A and R profiles.
 
 This macro corresponds to the `Tag_CPU_arch_profile` object build
 attribute. It may be useful to writers of system code. It is expected in
@@ -1739,7 +1727,8 @@ instruction set only. This can be tested for using the following test:
 `__ARM_FEATURE_CRC32` is defined to 1 if the CRC32 instructions are
 supported and the intrinsics defined in [CRC32 intrinsics](#crc32-intrinsics)
 are available. These instructions include CRC32B, CRC32H and others.
-This is only available when `__ARM_ARCH >= 8`.
+The feature test macro should be used to test whether these instructions are
+available.
 
 ### Random Number Generation Extension
 
@@ -2384,8 +2373,8 @@ which vector fused multiply-accumulate operations are available.
 
 `__ARM_FEATURE_DIRECTED_ROUNDING` is defined to 1 if the directed
 rounding and conversion vector instructions are supported and rounding
-and conversion intrinsics are available. This is only available when
-`__ARM_ARCH >= 8`.
+and conversion intrinsics are available. The feature test macro should
+be used to test whether these instructions are available.
 
 #### Armv8.5-A Floating-point rounding extension
 
@@ -2409,8 +2398,8 @@ intrinsic](#floating-point-data-processing-intrinsics) are available.
 
 `__ARM_FEATURE_NUMERIC_MAXMIN` is defined to 1 if the IEEE 754-2008
 compliant floating point maximum and minimum vector instructions are
-supported and intrinsics targeting these instructions are available. This
-is only available when `__ARM_ARCH >= 8`.
+supported and intrinsics targeting these instructions are available. The feature
+test macro should be used to test whether these instructions are available.
 
 #### Rounding doubling multiplies
 
@@ -2686,10 +2675,10 @@ be found in [[BA]](#BA).
 
 | **Tag no.**              | **Tag**                      | **Predefined macro**              |
 | ------------------------ | ---------------------------- | --------------------------------- |
-| 6                        | `Tag_CPU_arch`               | `__ARM_ARCH`, `__ARM_FEATURE_DSP` |
-| 7                        | `Tag_CPU_arch_profile`       | `__ARM_PROFILE`                   |
+| 6                        | `Tag_CPU_arch`               | `__ARM_ARCH` (deprecated), `__ARM_FEATURE_DSP` |
+| 7                        | `Tag_CPU_arch_profile`       | `__ARM_ARCH_PROFILE`                   |
 | 8                        | `Tag_ARM_ISA_use`            | `__ARM_ISA_ARM`                   |
-| 9                        | `Tag_THUMB_ISA_use`          | `__ARM_ISA_THUMB`                 |
+| 9                        | `Tag_THUMB_ISA_use`          | `__ARM_ARCH_ISA_THUMB`                 |
 | 11                       | `Tag_WMMX_arch`              | `__ARM_WMMX`                      |
 | 18                       | `Tag_ABI_PCS_wchar_t`        | `__ARM_SIZEOF_WCHAR_T`            |
 | 20                       | `Tag_ABI_FP_denormal`        |                                   |
@@ -2712,7 +2701,7 @@ be found in [[BA]](#BA).
 | [`__ARM_ACLE`](#testing-for-arm-c-language-extensions)                                                                                                  | Indicates ACLE implemented                                                                         | 101         |
 | [`__ARM_ALIGN_MAX_PWR`](#alignment-of-static-objects)                                                                                                   | Log of maximum alignment of static object                                                          | 20          |
 | [`__ARM_ALIGN_MAX_STACK_PWR`](#alignment-of-stack-objects)                                                                                              | Log of maximum alignment of stack object                                                           | 3           |
-| [`__ARM_ARCH`](#arm-architecture-level)                                                                                                                 | Arm architecture level                                                                             | 7           |
+| [`__ARM_ARCH`](#arm-architecture-level)                                                                                                                 | Deprecated Arm architecture level (Armv8.x-A and earlier)                                           | 7           |
 | [`__ARM_ARCH_ISA_A64`](#instruction-set-architecture-a32t32a64)                                                                                         | AArch64 ISA present                                                                                | 1           |
 | [`__ARM_ARCH_ISA_ARM`](#instruction-set-architecture-a32t32a64)                                                                                         | Arm instruction set present                                                                        | 1           |
 | [`__ARM_ARCH_ISA_THUMB`](#instruction-set-architecture-a32t32a64)                                                                                       | T32 instruction set present                                                                        | 2           |
@@ -4210,6 +4199,9 @@ with the RBIT instruction.
 
 ### Examples
 
+Because ACLE does not define a feature-test macro for the RBIT instruction,
+this legacy example uses the deprecated `__ARM_ARCH` macro.
+
 ``` c
   #ifdef __ARM_BIG_ENDIAN
   #define htonl(x) (uint32_t)(x)
@@ -4226,7 +4218,7 @@ with the RBIT instruction.
 
   /* Count trailing zeroes */
   inline unsigned int count_trail(uint32_t x) {
-  #if (__ARM_ARCH >= 6 && __ARM_ISA_THUMB >= 2) || __ARM_ARCH >= 7
+  #if (__ARM_ARCH >= 6 && __ARM_ARCH_ISA_THUMB >= 2) || __ARM_ARCH >= 7
   /* RBIT is available */
     return __clz(__rbit(x));
   #else
