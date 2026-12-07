@@ -38,6 +38,10 @@ FROM ${UBUNTU_BASE}
 ARG APT_MIRROR
 # Prefer the runner's mirror for the TeX Live download, with the Ubuntu archive as a fallback.
 # Skip recommended packages to avoid installing the TeX Live documentation.
+# Prune unused font files from texlive-fonts-extra while keeping Lato,
+# Inconsolata, and the encodings and maps. Drop unused LaTeX bundles and keep
+# pdflatex.fmt as the only prebuilt format. Rebuild the TeX and fontconfig indexes.
+# Pruning in the apt installation layer keeps the deleted files out of the image.
 RUN if [ -n "$APT_MIRROR" ]; then \
         printf '%s\tpriority:1\nhttp://archive.ubuntu.com/ubuntu/\tpriority:2\n' "$APT_MIRROR" > /tmp/acle-mirrors.txt \
         && sed 's|http://archive\.ubuntu\.com/ubuntu/|mirror+file:/tmp/acle-mirrors.txt|' \
@@ -67,6 +71,28 @@ RUN if [ -n "$APT_MIRROR" ]; then \
     texlive-fonts-recommended \
     texlive-latex-base \
     texlive-latex-extra \
+    && dpkg-query -L texlive-fonts-extra > /tmp/acle-extra-font-files \
+    && while IFS= read -r font_file; do \
+        case "$font_file" in \
+            */lato/*|*/inconsolata/*|*/fonts/enc/*|*/fonts/map/*) ;; \
+            /usr/share/texlive/texmf-dist/fonts/*) \
+                if [ -f "$font_file" ] || [ -L "$font_file" ]; then \
+                    printf '%s\000' "$font_file"; \
+                fi ;; \
+        esac; \
+    done < /tmp/acle-extra-font-files | xargs -0r rm -f -- \
+    && rm -f /tmp/acle-extra-font-files \
+    && latex_dir="$(kpsewhich -var-value=TEXMFDIST)/tex/latex" \
+    && for bundle in circuitikz customenvs hwemoji openmoji tablericons twemojis utfsym vscodeicons worldflags; do \
+        rm -rf -- "$latex_dir/$bundle" || exit 1; \
+    done \
+    && format_dir="$(kpsewhich -var-value=TEXMFSYSVAR)/web2c" \
+    && pdflatex_format=$(kpsewhich -engine=pdftex -format=fmt pdflatex.fmt) \
+    && test -f "$pdflatex_format" \
+    && find "$format_dir" -type f -name '*.fmt' ! -samefile "$pdflatex_format" -delete \
+    && mktexlsr \
+    && updmap-sys --force \
+    && fc-cache -f \
     && rm -rf /var/lib/apt/lists/* \
     && rm -f /tmp/acle-mirrors.txt /tmp/acle-ubuntu.sources /tmp/acle-apt.conf
 
