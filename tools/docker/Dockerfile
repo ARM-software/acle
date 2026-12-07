@@ -7,7 +7,7 @@
 # appearance of the PDFs.
 ARG UBUNTU_BASE=ubuntu:26.04
 
-FROM ${UBUNTU_BASE} AS gems
+FROM ${UBUNTU_BASE} AS dependencies
 RUN apt-get update \
     && DEBIAN_FRONTEND="noninteractive" \
 	apt-get install -y --no-install-recommends \
@@ -17,6 +17,7 @@ RUN apt-get update \
     libgmp-dev \
     libssl-dev \
     libyaml-dev \
+    npm \
     ruby \
     ruby-bundler \
     ruby-dev \
@@ -29,6 +30,9 @@ COPY Gemfile Gemfile.lock /opt/acle/
 RUN sed -i '/^#/d' /opt/acle/Gemfile.lock \
     && bundle install \
     && bundle clean --force
+
+COPY package.json package-lock.json /opt/acle/link-check/
+RUN npm --prefix /opt/acle/link-check ci --ignore-scripts --no-audit --no-fund
 
 FROM ${UBUNTU_BASE}
 ARG APT_MIRROR
@@ -51,6 +55,7 @@ RUN if [ -n "$APT_MIRROR" ]; then \
     librsvg2-bin \
     libstdc++6 \
     lmodern \
+    nodejs \
     openssh-client \
     pandoc \
     python3 \
@@ -67,8 +72,9 @@ RUN if [ -n "$APT_MIRROR" ]; then \
 
 ENV BUNDLE_GEMFILE=/opt/acle/Gemfile \
     BUNDLE_PATH=/opt/acle/bundle \
-    BUNDLE_FROZEN=true
-COPY --from=gems /opt/acle /opt/acle
+    BUNDLE_FROZEN=true \
+    PATH=/opt/acle/link-check/node_modules/.bin:$PATH
+COPY --from=dependencies /opt/acle /opt/acle
 COPY entrypoint.sh /entrypoint.sh
 
 WORKDIR /src

@@ -54,7 +54,7 @@ rm "$RUNNER_TEMP/candidate.tar"
 start_section 'Build and check the website'
 # Run builds as the runner user to avoid root-owned output files.
 docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/src" -w /src \
-    "$candidate" bundle exec jekyll build
+    "$candidate" sh -c 'markdown-link-check --version && exec bundle exec jekyll build'
 test -s _site/index.html
 test -s _site/main/acle.html
 
