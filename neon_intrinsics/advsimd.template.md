@@ -122,6 +122,7 @@ See [Changelog for year 2026](#changelog-for-year-2026).
 * Added support for FEAT_F16F32MM and FEAT_F16MM
 * Renamed vmmlaq_f16_f16 to vmmlaq_f16
 * Added documentation for missing Neon intrinsics
+* Map vqrdmlahh/vqrdmlahs to SQRDMLAH
 
 ### Legacy changelog
 

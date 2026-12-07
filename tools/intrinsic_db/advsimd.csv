@@ -4087,8 +4087,8 @@ int32x2_t vqrdmlsh_lane_s32(int32x2_t a, int32x2_t b, int32x2_t v, __builtin_con
 int32x4_t vqrdmlshq_lane_s32(int32x4_t a, int32x4_t b, int32x2_t v, __builtin_constant_p(lane))	a -> Vd.4S;b -> Vn.4S;v -> Vm.2S;0 <= lane <= 1	SQRDMLSH Vd.4S,Vn.4S,Vm.S[lane]	Vd.4S -> result	A64
 int32x2_t vqrdmlsh_laneq_s32(int32x2_t a, int32x2_t b, int32x4_t v, __builtin_constant_p(lane))	a -> Vd.2S;b -> Vn.2S;v -> Vm.4S;0 <= lane <= 3	SQRDMLSH Vd.2S,Vn.2S,Vm.S[lane]	Vd.2S -> result	A64
 int32x4_t vqrdmlshq_laneq_s32(int32x4_t a, int32x4_t b, int32x4_t v, __builtin_constant_p(lane))	a -> Vd.2S;b -> Vn.2S;v -> Vm.4S;0 <= lane <= 3	SQRDMLSH Vd.4S,Vn.4S,Vm.S[lane]	Vd.4S -> result	A64
-int16_t vqrdmlahh_s16(int16_t a, int16_t b, int16_t c)	a -> Hd;b -> Hn;c -> Hm	SQRDMLSH Hd,Hn,Hm	Hd -> result	A64
-int32_t vqrdmlahs_s32(int32_t a, int32_t b, int32_t c)	a -> Sd;b -> Sn;c -> Sm	SQRDMLSH Sd,Sn,Sm	Sd -> result	A64
+int16_t vqrdmlahh_s16(int16_t a, int16_t b, int16_t c)	a -> Hd;b -> Hn;c -> Hm	SQRDMLAH Hd,Hn,Hm	Hd -> result	A64
+int32_t vqrdmlahs_s32(int32_t a, int32_t b, int32_t c)	a -> Sd;b -> Sn;c -> Sm	SQRDMLAH Sd,Sn,Sm	Sd -> result	A64
 int16_t vqrdmlshh_s16(int16_t a, int16_t b, int16_t c)	a -> Hd;b -> Hn;c -> Hm	SQRDMLSH Hd,Hn,Hm	Hd -> result	A64
 int32_t vqrdmlshs_s32(int32_t a, int32_t b, int32_t c)	a -> Sd;b -> Sn;c -> Sm	SQRDMLSH Sd,Sn,Sm	Sd -> result	A64
 int16_t vqrdmlahh_lane_s16(int16_t a, int16_t b, int16x4_t v, __builtin_constant_p(lane))	a -> Hd;b -> Hn;v -> Vm.4H;0 <= lane <= 3	SQRDMLAH Hd,Hn,Vm.H[lane]	Hd -> result	A64
