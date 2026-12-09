@@ -122,6 +122,7 @@ See [Changelog for year 2026](#changelog-for-year-2026).
 * Added support for FEAT_F16F32MM and FEAT_F16MM
 * Renamed vmmlaq_f16_f16 to vmmlaq_f16
 * Added documentation for missing Neon intrinsics
+* Corrected the documented instruction for vand_s64
 
 ### Legacy changelog
 
@@ -2986,7 +2987,7 @@ The intrinsics in this section are guarded by the macro ``__ARM_NEON``.
 | <code>int16x8_t <a href="https://developer.arm.com/architectures/instruction-sets/intrinsics/vandq_s16" target="_blank">vandq_s16</a>(<br>&nbsp;&nbsp;&nbsp;&nbsp; int16x8_t a,<br>&nbsp;&nbsp;&nbsp;&nbsp; int16x8_t b)</code>    | `a -> Vn.16B`<br>`b -> Vm.16B` | `AND Vd.16B,Vn.16B,Vm.16B` | `Vd.16B -> result` | `v7/A32/A64`              |
 | <code>int32x2_t <a href="https://developer.arm.com/architectures/instruction-sets/intrinsics/vand_s32" target="_blank">vand_s32</a>(<br>&nbsp;&nbsp;&nbsp;&nbsp; int32x2_t a,<br>&nbsp;&nbsp;&nbsp;&nbsp; int32x2_t b)</code>      | `a -> Vn.8B`<br>`b -> Vm.8B`   | `AND Vd.8B,Vn.8B,Vm.8B`    | `Vd.8B -> result`  | `v7/A32/A64`              |
 | <code>int32x4_t <a href="https://developer.arm.com/architectures/instruction-sets/intrinsics/vandq_s32" target="_blank">vandq_s32</a>(<br>&nbsp;&nbsp;&nbsp;&nbsp; int32x4_t a,<br>&nbsp;&nbsp;&nbsp;&nbsp; int32x4_t b)</code>    | `a -> Vn.16B`<br>`b -> Vm.16B` | `AND Vd.16B,Vn.16B,Vm.16B` | `Vd.16B -> result` | `v7/A32/A64`              |
-| <code>int64x1_t <a href="https://developer.arm.com/architectures/instruction-sets/intrinsics/vand_s64" target="_blank">vand_s64</a>(<br>&nbsp;&nbsp;&nbsp;&nbsp; int64x1_t a,<br>&nbsp;&nbsp;&nbsp;&nbsp; int64x1_t b)</code>      | `a -> Dn`<br>`b -> Dm`         | `AND Dd,Dn,Dm`             | `Dd -> result`     | `v7/A32/A64`              |
+| <code>int64x1_t <a href="https://developer.arm.com/architectures/instruction-sets/intrinsics/vand_s64" target="_blank">vand_s64</a>(<br>&nbsp;&nbsp;&nbsp;&nbsp; int64x1_t a,<br>&nbsp;&nbsp;&nbsp;&nbsp; int64x1_t b)</code>      | `a -> Vn.8B`<br>`b -> Vm.8B`   | `AND Vd.8B,Vn.8B,Vm.8B`    | `Vd.8B -> result`  | `v7/A32/A64`              |
 | <code>int64x2_t <a href="https://developer.arm.com/architectures/instruction-sets/intrinsics/vandq_s64" target="_blank">vandq_s64</a>(<br>&nbsp;&nbsp;&nbsp;&nbsp; int64x2_t a,<br>&nbsp;&nbsp;&nbsp;&nbsp; int64x2_t b)</code>    | `a -> Vn.16B`<br>`b -> Vm.16B` | `AND Vd.16B,Vn.16B,Vm.16B` | `Vd.16B -> result` | `v7/A32/A64`              |
 | <code>uint8x8_t <a href="https://developer.arm.com/architectures/instruction-sets/intrinsics/vand_u8" target="_blank">vand_u8</a>(<br>&nbsp;&nbsp;&nbsp;&nbsp; uint8x8_t a,<br>&nbsp;&nbsp;&nbsp;&nbsp; uint8x8_t b)</code>        | `a -> Vn.8B`<br>`b -> Vm.8B`   | `AND Vd.8B,Vn.8B,Vm.8B`    | `Vd.8B -> result`  | `v7/A32/A64`              |
 | <code>uint8x16_t <a href="https://developer.arm.com/architectures/instruction-sets/intrinsics/vandq_u8" target="_blank">vandq_u8</a>(<br>&nbsp;&nbsp;&nbsp;&nbsp; uint8x16_t a,<br>&nbsp;&nbsp;&nbsp;&nbsp; uint8x16_t b)</code>   | `a -> Vn.16B`<br>`b -> Vm.16B` | `AND Vd.16B,Vn.16B,Vm.16B` | `Vd.16B -> result` | `v7/A32/A64`              |
