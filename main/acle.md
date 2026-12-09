@@ -180,6 +180,8 @@ See [Changelog for year 2026](#changelog-for-year-2026).
   duplicate decls.
 * Added feature test macro `__ARM_FEATURE_LSCP` for FEAT_LSCP.
 * Extended `__ARM_FEATURE_ATOMICS` to distinguish FEAT_LSE and FEAT_LSE2.
+* Corrected the dependent feature registers for the `sha2` and `sha3` function
+  multiversioning features in the mapping table.
 
 ### Legacy changelog
 
@@ -3085,8 +3087,8 @@ The following table lists the architectures feature mapping for AArch64.
    | `FEAT_SM3`, `FEAT_SM4`   | sm4           | ```ID_AA64ISAR0_EL1.SM4 >= 0b0001```      |
    | `FEAT_RDM`               | rdm, rdma     | ```ID_AA64ISAR0_EL1.RDM >= 0b0001```      |
    | `FEAT_CRC32`             | crc           | ```ID_AA64ISAR0_EL1.CRC32 >= 0b0001```    |
-   | `FEAT_SHA1`, `FEAT_SHA256` | sha2        | ```ID_AA64ISAR0_EL1.SHA2 >= 0b0001```     |
-   | `FEAT_SHA512`, `FEAT_SHA3` | sha3        | ```ID_AA64ISAR0_EL1.SHA3 >= 0b0001```     |
+   | `FEAT_SHA1`, `FEAT_SHA256` | sha2        | ```ID_AA64ISAR0_EL1.SHA1 >= 0b0001 && ID_AA64ISAR0_EL1.SHA2 >= 0b0001``` |
+   | `FEAT_SHA512`, `FEAT_SHA3` | sha3        | ```ID_AA64ISAR0_EL1.SHA2 >= 0b0010 && ID_AA64ISAR0_EL1.SHA3 >= 0b0001``` |
    | `FEAT_AES`, `FEAT_PMULL` | aes           | ```ID_AA64ISAR0_EL1.AES >= 0b0010```      |
    | `FEAT_FP16`              | fp16          | ```ID_AA64PFR0_EL1.FP == 0b0001```        |
    | `FEAT_FHM`               | fp16fml       | ```ID_AA64ISAR0_EL1.FHM >= 0b0001```      |
