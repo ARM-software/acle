@@ -122,6 +122,7 @@ See [Changelog for year 2026](#changelog-for-year-2026).
 * Added support for FEAT_F16F32MM and FEAT_F16MM
 * Renamed vmmlaq_f16_f16 to vmmlaq_f16
 * Added documentation for missing Neon intrinsics
+* Corrected the integer operand and result registers for the FP16 scalar conversion intrinsics
 
 ### Legacy changelog
 
