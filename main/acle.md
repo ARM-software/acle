@@ -180,6 +180,8 @@ See [Changelog for year 2026](#changelog-for-year-2026).
   duplicate decls.
 * Added feature test macro `__ARM_FEATURE_LSCP` for FEAT_LSCP.
 * Extended `__ARM_FEATURE_ATOMICS` to distinguish FEAT_LSE and FEAT_LSE2.
+* Corrected the feature gating for the half-precision ADD and SUB
+  accumulate-to-ZA intrinsics, which are also available with FEAT_SME_F8F16.
 
 ### Legacy changelog
 
@@ -11803,7 +11805,7 @@ Multi-vector add/sub and accumulate into ZA
 ``` c
   // Variants are available for:
   //   _za16[_bf16] (only if __ARM_FEATURE_SME_B16B16 != 0)
-  //   _za16[_f16] (only if __ARM_FEATURE_SME_F16F16 != 0)
+  //   _za16[_f16] (only if __ARM_FEATURE_SME_F16F16 != 0 || __ARM_FEATURE_SME_F8F16 != 0)
   //   _za32[_f32]
   //   _za32[_s32]
   //   _za32[_u32]
@@ -11816,7 +11818,7 @@ Multi-vector add/sub and accumulate into ZA
 
   // Variants are available for:
   //   _za16[_bf16] (only if __ARM_FEATURE_SME_B16B16 != 0)
-  //   _za16[_f16] (only if __ARM_FEATURE_SME_F16F16 != 0)
+  //   _za16[_f16] (only if __ARM_FEATURE_SME_F16F16 != 0 || __ARM_FEATURE_SME_F8F16 != 0)
   //   _za32[_f32]
   //   _za32[_s32]
   //   _za32[_u32]
@@ -11829,7 +11831,7 @@ Multi-vector add/sub and accumulate into ZA
 
   // Variants are available for:
   //   _za16[_bf16] (only if __ARM_FEATURE_SME_B16B16 != 0)
-  //   _za16[_f16] (only if __ARM_FEATURE_SME_F16F16 != 0)
+  //   _za16[_f16] (only if __ARM_FEATURE_SME_F16F16 != 0 || __ARM_FEATURE_SME_F8F16 != 0)
   //   _za32[_f32]
   //   _za32[_s32]
   //   _za32[_u32]
@@ -11842,7 +11844,7 @@ Multi-vector add/sub and accumulate into ZA
 
   // Variants are available for:
   //   _za16[_bf16] (only if __ARM_FEATURE_SME_B16B16 != 0)
-  //   _za16[_f16] (only if __ARM_FEATURE_SME_F16F16 != 0)
+  //   _za16[_f16] (only if __ARM_FEATURE_SME_F16F16 != 0 || __ARM_FEATURE_SME_F8F16 != 0)
   //   _za32[_f32]
   //   _za32[_s32]
   //   _za32[_u32]
