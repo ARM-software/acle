@@ -42,6 +42,8 @@ ARG APT_MIRROR
 # Inconsolata, and the encodings and maps. Drop unused LaTeX bundles and keep
 # pdflatex.fmt as the only prebuilt format. Rebuild the TeX and fontconfig indexes.
 # Pruning in the apt installation layer keeps the deleted files out of the image.
+# Upgrade packages already present in the base image too, so security fixes are included
+# in the final build.
 RUN if [ -n "$APT_MIRROR" ]; then \
         printf '%s\tpriority:1\nhttp://archive.ubuntu.com/ubuntu/\tpriority:2\n' "$APT_MIRROR" > /tmp/acle-mirrors.txt \
         && sed 's|http://archive\.ubuntu\.com/ubuntu/|mirror+file:/tmp/acle-mirrors.txt|' \
@@ -51,6 +53,7 @@ RUN if [ -n "$APT_MIRROR" ]; then \
         && export APT_CONFIG=/tmp/acle-apt.conf; \
     fi \
     && apt-get update \
+    && DEBIAN_FRONTEND="noninteractive" apt-get upgrade -y \
     && DEBIAN_FRONTEND="noninteractive" \
 	apt-get install -y --no-install-recommends \
     ca-certificates \
