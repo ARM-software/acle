@@ -2437,6 +2437,14 @@ These instructions require that the input vectors are organized such that the
 real and imaginary parts of the complex number are stored in alternating sequences:
 real, imag, real, imag, ... etc.
 
+#### Load/store unprivileged non-temporal pair extension
+
+`__ARM_FEATURE_LSUI` is defined if the load/store unprivileged non-temporal
+pair instructions are supported and the associated intrinsics are available.
+Note that this implies:
+
+  * `__ARM_NEON == 0`
+
 #### Matrix Multiply Intrinsics
 
 ##### Multiplication of 8-bit integer matrices
@@ -2741,6 +2749,7 @@ be found in [[BA]](#BA).
 | [`__ARM_FEATURE_IDIV`](#hardware-integer-divide)                                                                                                        | Hardware Integer Divide                                                                            | 1           |
 | [`__ARM_FEATURE_JCVT`](#javascript-floating-point-conversion)                                                                                           | Javascript conversion (ARMv8.3-A)                                                                  | 1           |
 | [`__ARM_FEATURE_LDREX`](#ldrexstrex) *(Deprecated)*                                                                                                     | Load/store exclusive instructions                                                                  | 0x0F        |
+| [`__ARM_FEATURE_LSUI`](#loadstore-unprivileged-non-temporal-pair-extension)                                                                             | Load/store unprivileged non-temporal pair extension (FEAT_LSUI)                                    | 1           |
 | [`__ARM_FEATURE_LUT`](#lookup-table-extensions)                                                                                                         | Lookup table extensions (FEAT_LUT)                                                                 | 1           |
 | [`__ARM_FEATURE_MATMUL_INT8`](#availability-of-armv8.6-a-integer-matrix-multiply-intrinsics)                                                            | Integer Matrix Multiply extension (Armv8.6-A, optional Armv8.2-A, Armv8.3-A, Armv8.4-A, Armv8.5-A) | 1           |
 | [`__ARM_FEATURE_MEMORY_TAGGING`](#memory-tagging)                                                                                                       | Memory Tagging (Armv8.5-A)                                                                         | 1           |

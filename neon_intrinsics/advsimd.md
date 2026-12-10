@@ -3831,7 +3831,7 @@ The intrinsics in this section are guarded by the macro ``__ARM_NEON``.
 ### Load
 
 
-#### Unprivileged pair with non-temporal hint
+#### Non-temporal and unprivileged load intrinsics. Requires the +lsui architecture extension.
 
 These intrinsics load two 128-bit Neon vectors. The memory access is not
 guaranteed to be single-copy atomic. See “Alignment of data accesses” in
@@ -4339,7 +4339,7 @@ alone to order the accesses; see “Load/store non-temporal pair” in
 
 ### Store
 
-#### Unprivileged pair with non-temporal hint
+#### Non-temporal and unprivileged store intrinsics. Requires the +lsui architecture extension.
 
 These intrinsics store two 128-bit Neon vectors. The memory access is not
 guaranteed to be single-copy atomic. See “Alignment of data accesses” in
