@@ -46,7 +46,7 @@ jobs:
         id: candidate
         env:
           GH_TOKEN: ${{ github.event_name != 'pull_request' && github.token || '' }}
-        run: bash .github/scripts/check-toolchain-image.sh
+        run: bash .github/scripts/build-and-check-toolchain-image.sh
       - uses: actions/upload-artifact@v7
         if: always()
         with:
