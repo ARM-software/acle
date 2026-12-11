@@ -1585,6 +1585,9 @@ cmse_check_address_range(void *p, size_t s, int flags)
     // check if the range wraps around
     if (UINTPTR_MAX - (uintptr_t) p < s) return NULL;
 
+    // an empty range cannot be validated; p + s - 1 would underflow
+    if (s == 0U) return NULL;
+
     cmse_address_info_t permb, perme;
     char *pb = (char *) p;
     char *pe = pb + s – 1;
