@@ -1498,7 +1498,7 @@ undefined macros expand to 0 in preprocessor expressions, so a
 comparison such as:
 
 ``` c
-  #if __ARM_ARCH >= 7
+  #if __ARM_64BIT_STATE
 ```
 
 will have the expected effect of evaluating to false if the macro is not
@@ -1553,19 +1553,12 @@ required to change the settings of architectural feature test macros.
 
 ### Arm architecture level
 
-`__ARM_ARCH` is defined as an integer value indicating the current Arm
-instruction set architecture (for example 7 for the Arm v7-A architecture
-implemented by Cortex-A8 or the Armv7-M architecture implemented by
-Cortex-M3 or 8 for the Armv8-A architecture implemented by Cortex-A57).
-Armv8.1-A [[ARMARMv81]](#ARMARMv81) onwards, the value of `__ARM_ARCH` is scaled up to
-include minor versions. The formula to calculate the value of
-`__ARM_ARCH` from Armv8.1-A [[ARMARMv81]](#ARMARMv81) onwards is given by the following
-formula:
+ `__ARM_ARCH` is defined as an integer value to represent the major version
+number of the configured target Arm architecture.  For example, its value is
+8 for both Armv8-A and Armv8.1-A, and 9 for both Armv9-A and Armv9.2-A
+architectures.
 
-> For an Arm architecture ArmvX.Y, `__ARM_ARCH` = X * 100 + Y.
-> For example, for Armv8.1 `__ARM_ARCH` = 801.
-
-Since ACLE only supports the Arm architecture, this macro would always
+Since ACLE only supports the Arm architecture, this macro should always
 be defined in an ACLE implementation.
 
 Note that the `__ARM_ARCH` macro is defined even for cores which only
