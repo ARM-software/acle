@@ -44,6 +44,14 @@ great impact.
 
 ## Editorial improvements
 
+The optional dev container gives you the same toolchain used to check the
+published build image in CI. Use it to preview the website and PDFs or
+investigate build failures without installing Jekyll, Pandoc, and TeX Live on
+your machine.
+
+In VS Code, install the Dev Containers extension, open this repository, and
+select **Dev Containers: Reopen in Container** from the Command Palette.
+
 To check the outcome of your changes, run the script
 `build_with_docker.sh` (requires
 [docker](https://www.docker.com/)). The scripts generate the PDFs of

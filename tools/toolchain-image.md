@@ -4,7 +4,10 @@
 # ACLE toolchain image
 
 `ghcr.io/arm-software/acle-build:latest` is the published toolchain image.
-It uses Ubuntu 26.04 and the Jekyll versions in `tools/docker/Gemfile.lock`.
+It uses Ubuntu 26.04 and the versions of Jekyll and `markdown-link-check`
+locked in `tools/docker/Gemfile.lock` and `tools/docker/package-lock.json`.
+Dependabot checks weekly for updates to Ruby and npm dependencies and GitHub
+Actions. Merging a lockfile update triggers an image rebuild.
 
 ## Publish
 
@@ -24,7 +27,7 @@ complete, choose **Re-run failed jobs**.
 - **Ubuntu fix available:** In [Actions](https://github.com/ARM-software/acle/actions),
   open **Build ACLE toolchain image** and select **Run workflow** on **main**.
   Don't wait for Monday.
-- **Ruby gem fix available:** Open a PR updating the affected gem in
-  `tools/docker/Gemfile.lock`. A rebuild alone keeps the same gem versions.
+- **Ruby gem or npm package fix available:** Merge the relevant Dependabot PR
+  or open a PR updating the affected dependency in the corresponding lockfile.
 - **No fix listed:** Don't rebuild just for this finding. Open or update one
   issue with the CVE, affected package, and link to the scan run.

@@ -1,0 +1,7 @@
+{
+  "name": "acle-build-tools",
+  "private": true,
+  "dependencies": {
+    "markdown-link-check": "3.15.0"
+  }
+}
