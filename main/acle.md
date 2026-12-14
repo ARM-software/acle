@@ -157,6 +157,15 @@ See [Changelog for year 2026](#changelog-for-year-2026).
 
 ### Changelog for year 2026
 
+* Promoted the following parts of the specifications out of the **Beta** support level:
+  * keyword attributes;
+  * SME, SME2.1, and SME2.2, including FEAT_SME_F16F16,
+    FEAT_SME_I16I64, FEAT_SME_F64F64, FEAT_SME_TMOP, and FEAT_SME_MOP4;
+  * SVE2.1 and SVE2.2;
+  * FEAT_SVE_B16B16 and FEAT_SVE_BFSCALE;
+  * FEAT_SVE_AES2 and FEAT_SSVE_AES;
+  * FP8 intrinsics, including FEAT_F8F16MM;
+  * Guarded Control Stack (GCS).
 * Added [**Alpha**](#support-levels)
   support for SVE2.3 (FEAT_SVE2p3), SME2.3 (FEAT_SME2p3), FEAT_F16F32DOT
   dot product intrinsics.
@@ -891,10 +900,6 @@ start with the prefix `__ARM`.
 
 ## Keyword attributes
 
-This section is in
-[**Beta** state](#support-levels) and might change or be
-extended in the future.
-
 ACLE adds several non-standard keywords to C and C++. These keywords
 all start with the prefix `__arm_`. (However, not everything that
 starts with `__arm_` is a keyword.)
@@ -1178,10 +1183,6 @@ header:
 ```
 
 ### `<arm_sme.h>`
-
-The specification for SME is in
-[**Beta** state](#support-levels) and may
-change or be extended in the future.
 
 `<arm_sme.h>` defines SME intrinsics that access ZA or ZT0, and declares SME
 support functions and streaming vector length intrinsics. Include it to use
@@ -2040,12 +2041,6 @@ header file is available.
 
 #### Scalable Matrix Extension (SME)
 
-The specification for SME2.1 is in
-[**Beta** state](#support-levels) and the
-specification for the rest of SME is in
-[**Beta** state](#support-levels).  The
-specifications may change or be extended in the future.
-
 ACLE provides [features](#sme-language-extensions-and-intrinsics)
 for accessing the Scalable Matrix Extension (SME). Each revision
 of SME has an associated preprocessor macro, given in the table below:
@@ -2120,10 +2115,6 @@ defined to a nonzero value.
 
 #### Half-precision floating-point SME intrinsics
 
-The specification for SME2.1 is in
-[**Beta** state](#support-levels) and might change or be
-extended in the future.
-
 `__ARM_FEATURE_SME_F16F16` is defined to `1` if there is hardware support
 for the SME2 half-precision (FEAT_SME_F16F16) instructions and if their
 associated intrinsics are available.
@@ -2155,10 +2146,6 @@ of half-precision brain floating-point types.
 
 #### Non-widening brain 16-bit floating-point support
 
-The specification for B16B16 is in
-[**Beta** state](#support-levels) and might change or be
-extended in the future.
-
 `__ARM_FEATURE_SVE_B16B16` is defined to `1` if there is hardware support
 for the FEAT_SVE_B16B16 instructions and if their associated intrinsics
 are available.  Specifically, if this macro is defined to `1`, then:
@@ -2180,10 +2167,6 @@ for the FEAT_SME_B16B16 instructions and if their associated intrinsics
 are available.
 
 #### Brain 16-bit floating-point vector multiplication support
-
-This section is in
-[**Beta** state](#support-levels) and might change or be
-extended in the future.
 
 `__ARM_FEATURE_SVE_BFSCALE` is defined to `1` if there is hardware
 support for the SVE BF16 vector multiplication extensions and if the
@@ -2239,10 +2222,6 @@ ACLE intrinsics are available.
 `__ARM_FEATURE_SSVE_AES` is defined to 1 if there is hardware support for
 SVE AES2 (FEAT_SVE_AES2) instructions in Streaming SVE mode (FEAT_SSVE_AES)
 and if the associated ACLE intrinsics are available.
-
-The specification for SVE AES2 (FEAT_SVE_AES2, FEAT_SSVE_AES) instructions is in
-[**Beta** state](#support-levels) and might change or be
-extended in the future.
 
 #### SHA2 extension
 
@@ -2464,10 +2443,6 @@ associated ACLE intrinsics are available. This implies that
 
 ##### Multiplication of modal 8-bit floating-point matrices
 
-This section is in
-[**Beta** state](#support-levels) and might change or be
-extended in the future.
-
 `__ARM_FEATURE_F8F16MM` is defined to `1` if there is hardware support
 for the Neon and SVE modal 8-bit floating-point matrix multiply-accumulate to half-precision (FEAT_F8F16MM)
 instructions and if the associated ACLE intrinsics are available.
@@ -2529,20 +2504,12 @@ the SVE2 bit permute instructions in Streaming SVE mode (FEAT_SSVE_BitPerm) and 
 
 #### 16-bit to 64-bit integer widening outer product intrinsics
 
-The specification for SME is in
-[**Beta** state](#support-levels) and might change or be
-extended in the future.
-
 `__ARM_FEATURE_SME_I16I64` is defined to `1` if there is hardware
 support for the SME 16-bit to 64-bit integer widening outer product
 (FEAT_SME_I16I64) instructions and if their associated intrinsics are
 available. This implies that `__ARM_FEATURE_SME` is nonzero.
 
 #### Double precision floating-point outer product intrinsics
-
-The specification for SME is in
-[**Beta** state](#support-levels) and might change or be
-extended in the future.
 
 `__ARM_FEATURE_SME_F64F64` is defined to `1` if there is hardware
 support for the SME double precision floating-point outer product
@@ -2551,20 +2518,12 @@ available. This implies that `__ARM_FEATURE_SME` is nonzero.
 
 #### Structured sparsity outer product intrinsics
 
-The specification for Structured sparsity outer product intrinsics
-is in [**Beta** state](#support-levels) and may change or be
-extended in the future.
-
 `__ARM_FEATURE_SME_TMOP` is defined to `1` if there is hardware
 support for the SME structured sparsity outer product (FEAT_SME_TMOP)
 instructions and if their associated intrinsics are
 available. This implies that `__ARM_FEATURE_SME2` is nonzero.
 
 #### Quarter-tile outer product intrinsics
-
-The specification for SME is in
-[**Beta** state](#support-levels) and may change or be
-extended in the future.
 
 `__ARM_FEATURE_SME_MOP4` is defined to `1` if there is hardware
 support for the SME quarter-tile outer product (FEAT_SME_MOP4)
@@ -5478,8 +5437,6 @@ This section describes the intrinsics for the instructions of the
 Guarded Control Stack (GCS) extension. The GCS instructions are present
 in the AArch64 execution state only.
 
-The specification for Guarded Control Stack is at Beta level.
-
 When GCS protection is enabled, then function calls also save the return
 address to a separate stack, the GCS, that is checked against the actual
 return address when the function returns. At runtime, GCS protection can
@@ -5527,10 +5484,6 @@ GCS pointer, and returns the old GCS pointer. If GCS protection is
 disabled then it has no side effect and returns `NULL`.
 
 # State management
-
-The specification for SME is in
-[**Beta** state](#support-levels) and might change or be
-extended in the future.
 
 ## Introduction
 
@@ -6433,9 +6386,6 @@ each architecture includes its predecessor instruction set.
 | YIELD           |           | 8,6K, 6-M     | `__yield`                                             |
 
 # About FP8 intrinsics
-
-The specification for FP8 intrinsics is in
-[**Beta** state](#support-levels).
 
 Each 8-bit floating point intrinsic call has a parameter to define the format
 and scale of the operands, and the overflow behavior, as applicable to each
@@ -9698,10 +9648,6 @@ when move instructions are required.
 
 ### SVE2 BFloat16 data-processing instructions.
 
-The specification for B16B16 is in
-[**Beta** state](#support-levels) and might change or be
-extended in the future.
-
 The instructions in this section are available when `__ARM_FEATURE_SVE_B16B16`
 is non-zero.
 
@@ -9829,10 +9775,6 @@ BFloat16 floating-point multiply vectors.
 
 ### SVE BFloat16 floating-point adjust exponent vectors instructions.
 
-The specification for SVE BFloat16 floating-point adjust exponent vectors instructions is in
-[**Beta** state](#support-levels) and might change or be
-extended in the future.
-
 #### BFSCALE
 
 BFloat16 floating-point adjust exponent vectors.
@@ -9882,10 +9824,6 @@ Modal 8-bit floating-point matrix multiply-accumulate to single-precision.
 ```
 
 ### SVE2.1 instruction intrinsics
-
-The specification for SVE2.1 is in
-[**Beta** state](#support-levels) and might change or be
-extended in the future.
 
 The functions in this section are available when `__ARM_FEATURE_SVE2p1`
 is defined.
@@ -10235,10 +10173,6 @@ Use of this intrinsic if `svcntb() * 8 < 256` results in undefined behavior.
 
 ### SVE2 Multi-vector AES and 128-bit polynomial multiply long instructions
 
-The specification for SVE2 Multi-vector AES and 128-bit polynomial multiply long instructions is in
-[**Beta** state](#support-levels) and might change or be
-extended in the future.
-
 #### AESE, AESD, AESEMC, AESDIMC
 
 Multi-vector Advanced Encryption Standard instructions.
@@ -10271,10 +10205,6 @@ Multi-vector 128-bit polynomial multiply long instructions.
   ```
 
 # SME language extensions and intrinsics
-
-The specification for SME is in
-[**Beta** state](#support-levels) and might change or be
-extended in the future.
 
 ## Controlling the use of streaming mode
 
@@ -13345,10 +13275,6 @@ BFloat16 floating-point adjust exponent vectors.
 
 ### SME2.1 instruction intrinsics
 
-The specification for SME2.1 is in
-[**Beta** state](#support-levels) and might change or
-be extended in the future.
-
 The intrinsics in this section are available when `__ARM_FEATURE_SME2p1`
 is defined.
 
@@ -13490,10 +13416,6 @@ Zero ZA vector groups
 
 ### SME2.2 instruction intrinsics
 
-The specification for SME2.2 are in
-[**Beta** state](#support-levels) and might change or be
-extended in the future.
-
 The intrinsics in this section are available when `__ARM_FEATURE_SME2p2`
 is defined.
 
@@ -13544,10 +13466,6 @@ are named after. All of the functions have external linkage.
 ```
 
 ### SVE2.1 and SME2 instruction intrinsics
-
-The specification for SVE2.1 is in
-[**Beta** state](#support-levels) and might change or be
-extended in the future.
 
 The functions in this section are available when `__ARM_FEATURE_SVE2p1`
 or `__ARM_FEATURE_SME2` is defined.
@@ -14076,10 +13994,6 @@ While (resulting in predicate tuple)
 ```
 
 ### SVE2.2 and SME2.2 instruction intrinsics
-
-The specification for SVE2.2 and SME2.2 are in
-[**Beta** state](#support-levels) and might change or be
-extended in the future.
 
 The functions in this section are available when `__ARM_FEATURE_SVE2p2`
 or `__ARM_FEATURE_SME2p2` is defined.
