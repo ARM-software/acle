@@ -57,7 +57,7 @@ Run these commands from the repository root.
 | Command | Result |
 | --- | --- |
 | `./tools/build.sh ci` | Run the PDF, website, and Markdown link checks with the same options as pull request CI. |
-| `./tools/build.sh pdfs` | Check the sources and write the five PDFs to `build/pdfs/`. |
+| `./tools/build.sh pdfs` | Check the sources and write the PDFs to `build/pdfs/` and expanded LaTeX to `build/tex/`. |
 | `./tools/build.sh site` | Build the website in `build/site/`. |
 | `./tools/build.sh serve` | Build the website and preview it at `http://localhost:4000/acle/`. |
 | `./tools/build.sh links` | Check links in tracked Markdown files. |
@@ -111,8 +111,9 @@ workflows require Docker Buildx.
 # Continuous integration
 
 Pull request CI runs the PDF build, website build, and Markdown link check in
-separate jobs. You can download the PDFs from the workflow run in the Actions
-tab.
+separate jobs. Download the `pdfs` and `tex` artifacts from the workflow run
+in the Actions tab. If PDF compilation fails, the `tex` artifact contains
+the LaTeX sources generated up to that point.
 
 Maintainers can find the toolchain publication and security procedures in the
 [toolchain image runbook](tools/toolchain-image.md).
