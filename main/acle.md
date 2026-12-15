@@ -313,7 +313,7 @@ Armv8.4-A [[ARMARMv84]](#ARMARMv84). Support is added for the Dot Product intrin
 * In [Data types](#data-types), clarified that `__fp16` and `__bf16` are
   predefined types whereas vector types like `int32x4_t` are not.
 * Moved the [Future directions](#future-directions) chapter to the end.
-* Added a description of [support levels](#support-levels).
+* Added a description of **support levels**.
 * Support added for [Function Multi Versioning](#function-multi-versioning).
 * The sections [AES extension](#aes-extension), [SHA2
   extension](#sha2-extension) and [SHA512
@@ -2162,7 +2162,7 @@ of half-precision brain floating-point types.
 
 #### Brain 16-bit floating-point matrix multiplication support
 
-These features' maturity level is [**Alpha**](#maturity-levels).
+These feature's maturity level is [**Alpha**](#maturity-levels).
 
 `__ARM_FEATURE_SVE_B16MM` is defined to `1` if there is hardware
 support for the SVE BF16 matrix multiply extension and if the
@@ -2439,7 +2439,7 @@ for the SVE 16-bit floating-point to 32-bit floating-point matrix multiply and a
 
 ##### Multiplication of 16-bit floating-point matrices (AdvSIMD)
 
-This feature's maturity level is [**Alpha**](#maturity-levels).
+These features' maturity level is [**Alpha**](#maturity-levels).
 
 `__ARM_FEATURE_F16F32MM` is defined if the Neon half-precision matrix multiply
 accumulating to single-precision instruction is supported. Note that this implies:
@@ -10135,6 +10135,8 @@ Lookup table read with 4-bit indices.
 
 ### SVE2.3 lookup table
 
+This feature's maturity level is [**Alpha**](#maturity-levels).
+
 The intrinsics in this section are available when `__ARM_FEATURE_SVE2p3`
 is defined to 1.
 
@@ -14878,6 +14880,8 @@ non-overloaded names to indicate which vector argument is a vector register pair
 ```
 
 ### SME2.3 lookup table
+
+This feature's maturity level is [**Alpha**](#maturity-levels).
 
 The intrinsics in this section are available when `__ARM_FEATURE_SME2p3`
 is defined to 1.
