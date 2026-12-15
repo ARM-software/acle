@@ -13,54 +13,59 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   build-pdfs:
     if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
+    container: &toolchain
+      image: ghcr.io/arm-software/acle-build:latest
+      options: --user 0
     steps:
     - uses: actions/checkout@v7
+    - &trust-workspace
+      name: Trust the checkout in the job container
+      run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
     - name: check the correctness of the sources and generate the PDFs
-      run: ./build_with_docker.sh --finalversion
+      run: ./tools/build.sh pdfs --finalversion
     - name: Derive short commit hash
       id: vars
       run: echo "short_sha=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
     - name: Rename PDFs with commit hash
+      env:
+        SHORT_SHA: ${{ steps.vars.outputs.short_sha }}
       run: |
-        mv pdfs/acle.pdf "pdfs/acle-${{ steps.vars.outputs.short_sha }}.pdf"
-        mv pdfs/advsimd.pdf "pdfs/advsimd-${{ steps.vars.outputs.short_sha }}.pdf"
-        mv pdfs/cmse.pdf "pdfs/cmse-${{ steps.vars.outputs.short_sha }}.pdf"
-        mv pdfs/morello.pdf "pdfs/morello-${{ steps.vars.outputs.short_sha }}.pdf"
-        mv pdfs/mve.pdf "pdfs/mve-${{ steps.vars.outputs.short_sha }}.pdf"
+        for spec in acle advsimd cmse morello mve; do
+          mv "build/pdfs/$spec.pdf" "build/pdfs/$spec-$SHORT_SHA.pdf"
+        done
     - uses: actions/upload-artifact@v7
       with:
         name: pdfs
-        path: |
-          pdfs/acle-${{ steps.vars.outputs.short_sha }}.pdf
-          pdfs/advsimd-${{ steps.vars.outputs.short_sha }}.pdf
-          pdfs/cmse-${{ steps.vars.outputs.short_sha }}.pdf
-          pdfs/morello-${{ steps.vars.outputs.short_sha }}.pdf
-          pdfs/mve-${{ steps.vars.outputs.short_sha }}.pdf
+        path: build/pdfs
         if-no-files-found: error
 
   build-github-pages:
     if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    container: *toolchain
     steps:
     - uses: actions/checkout@v7
+    - *trust-workspace
     - name: generate the GitHub Pages locally in order to check for errors
-      run: ./tools/build-github-pages.sh build
+      run: ./tools/build.sh site
 
   markdown-link-check:
     if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
+    container: *toolchain
     steps:
     - uses: actions/checkout@v7
-    - name: Install markdown-link-check
-      run: npm install -g markdown-link-check
+    - *trust-workspace
     - name: Check links
-      run: |
-        find . -name '*.md' -print0 | \
-          xargs -0 -n 1 python3 .github/scripts/check_links.py
+      run: ./tools/build.sh links
 
   create-tag-and-github-release:
     if: (github.event_name == 'workflow_dispatch' && github.repository == 'ARM-software/acle') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'ARM-software/acle')
@@ -73,7 +78,7 @@ jobs:
     - uses: actions/download-artifact@v8
       with:
         name: pdfs
-        path: pdfs
+        path: build/pdfs
     - name: Derive short commit hash
       id: vars
       run: echo "short_sha=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
@@ -91,29 +96,26 @@ jobs:
         name: Latest
         target_commitish: ${{ github.sha }}
         body: Build of latest commit (${{ steps.vars.outputs.short_sha }})
-        files: |
-          pdfs/acle-${{ steps.vars.outputs.short_sha }}.pdf
-          pdfs/advsimd-${{ steps.vars.outputs.short_sha }}.pdf
-          pdfs/cmse-${{ steps.vars.outputs.short_sha }}.pdf
-          pdfs/morello-${{ steps.vars.outputs.short_sha }}.pdf
-          pdfs/mve-${{ steps.vars.outputs.short_sha }}.pdf
+        files: build/pdfs/*.pdf
 
   build-pages-artifact:
     if: (github.event_name == 'workflow_dispatch' && github.repository == 'ARM-software/acle') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'ARM-software/acle')
     needs:
       - create-tag-and-github-release
     runs-on: ubuntu-latest
+    container: *toolchain
     permissions:
       contents: read
     steps:
     - uses: actions/checkout@v7
+    - *trust-workspace
     - uses: actions/configure-pages@v6
     - name: Build GitHub Pages site
-      run: ./tools/build-github-pages.sh build --finalversion
+      run: ./tools/build.sh site --finalversion
     - name: Upload GitHub Pages artifact
       uses: actions/upload-pages-artifact@v5
       with:
-        path: _site
+        path: build/site
 
   deploy-pages:
     if: (github.event_name == 'workflow_dispatch' && github.repository == 'ARM-software/acle') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'ARM-software/acle')

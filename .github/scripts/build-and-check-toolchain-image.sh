@@ -51,16 +51,24 @@ docker save -o "$RUNNER_TEMP/candidate.tar" "$candidate"
 bash .github/scripts/scan-toolchain.sh --gate "$report/scan.json" --input "$RUNNER_TEMP/candidate.tar"
 rm "$RUNNER_TEMP/candidate.tar"
 
-start_section 'Build and check the website'
 # Run builds as the runner user to avoid root-owned output files.
-docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/src" -w /src \
-    "$candidate" sh -c 'markdown-link-check --version && exec bundle exec jekyll build'
-test -s _site/index.html
-test -s _site/main/acle.html
+run_build() {
+    docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/src" -w /src \
+        "$candidate" ./tools/build.sh "$@"
+}
+
+start_section 'Build and check the website'
+run_build site
+test -s build/site/index.html
+test -s build/site/main/acle.html
+
+start_section 'Check a local Markdown link'
+# Exercise the JUnit reporter and Python wrapper without contacting external sites.
+printf '[License](../LICENSE.md)\n' > build/check-links.md
+run_build links build/check-links.md
 
 start_section 'Build the PDFs and check their links'
-docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/src" -w /src \
-    --entrypoint /entrypoint.sh "$candidate" --finalversion --commithash "$GITHUB_SHA" --cleanrepo \
+run_build pdfs --finalversion \
     > "$RUNNER_TEMP/pdfs.log" 2>&1 || { tail -n 100 "$RUNNER_TEMP/pdfs.log"; exit 1; }
 
 # Only the upstream publishing jobs have a registry token.
