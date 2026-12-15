@@ -30,11 +30,9 @@ while [[ $# -gt 0 ]]; do
 done
 
 cd /src
-echo $PWD
-ls -al
+set -e
 
-# Generate the intrinsic specifications and the PDFs. If this step
-# fails at any point, stop the docker run.
-/src/tools/hyperref-check.sh || exit 1
-/src/tools/generate-intrinsics-specs.sh || exit 1
-/src/tools/generate-pdfs.sh $finalversion $commithash $cleanrepo || exit 1
+# Keep the old output location until CI switches to tools/build.sh.
+./tools/build.sh pdfs $finalversion
+mkdir -p pdfs
+cp build/pdfs/*.pdf pdfs/

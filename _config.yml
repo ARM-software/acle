@@ -1,6 +1,18 @@
 url: https://arm-software.github.io
 baseurl: /acle
 
+# Jekyll 3 replaces its default exclusions when we add the build directory.
+exclude:
+  - build
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - CNAME
+
 plugins:
   - jekyll-coffeescript
   - jekyll-default-layout
