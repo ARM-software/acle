@@ -9,6 +9,26 @@ locked in `tools/docker/Gemfile.lock` and `tools/docker/package-lock.json`.
 Dependabot checks weekly for updates to Ruby and npm dependencies and GitHub
 Actions. Merging a lockfile update triggers an image rebuild.
 
+## Test a local image
+
+Run these commands from the repository root on the host after
+[setting up act](../CONTRIBUTING.md#run-pull-request-jobs-locally).
+
+To test a change to the [toolchain Dockerfile](docker/Dockerfile), build
+the image locally and point a temporary copy of the workflow at it. Use
+`podman build` in place of `docker build` when using Podman.
+
+```sh
+docker build -t localhost/acle-build:local tools/docker
+act_dir=$(mktemp -d)
+sed 's@ghcr.io/arm-software/acle-build:latest@localhost/acle-build:local@' \
+    .github/workflows/ci.yml > "$act_dir/ci.yml"
+act pull_request -W "$act_dir/ci.yml" -j build-github-pages --pull=false \
+    --container-daemon-socket - --container-options-policy allow
+rm "$act_dir/ci.yml"
+rmdir "$act_dir"
+```
+
 ## Publish
 
 - **Updates:** Rebuilds run on Mondays and on toolchain merges. Run the

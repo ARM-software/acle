@@ -44,29 +44,75 @@ great impact.
 
 ## Editorial improvements
 
-The optional dev container gives you the same toolchain used to check the
-published build image in CI. Use it to preview the website and PDFs or
-investigate build failures without installing Jekyll, Pandoc, and TeX Live on
-your machine.
+The dev container uses the same toolchain image and build script as CI. In VS
+Code, install the Dev Containers extension, open this repository, and select
+**Dev Containers: Reopen in Container** from the Command Palette.
 
-In VS Code, install the Dev Containers extension, open this repository, and
-select **Dev Containers: Reopen in Container** from the Command Palette.
+When the published toolchain is updated, run
+`docker pull ghcr.io/arm-software/acle-build:latest` on the host, then select
+**Dev Containers: Rebuild Container** before comparing results with a new CI run.
 
-To check the outcome of your changes, run the script
-`build_with_docker.sh` (requires
-[docker](https://www.docker.com/)). The scripts generate the PDFs of
-the specifications and stores them in the folder `pdfs`.
+Run these commands from the repository root.
+
+| Command | Result |
+| --- | --- |
+| `./tools/build.sh ci` | Run the PDF, website, and Markdown link checks with the same options as pull request CI. |
+| `./tools/build.sh pdfs` | Check the sources and write the five PDFs to `build/pdfs/`. |
+| `./tools/build.sh site` | Build the website in `build/site/`. |
+| `./tools/build.sh serve` | Build the website and preview it at `http://localhost:4000/acle/`. |
+| `./tools/build.sh links` | Check links in tracked Markdown files. |
+| `./tools/build.sh links path/to/file.md` | Check specific Markdown files, including new files you have yet to add to Git. |
+
+The PDF and site commands produce development versions by default. Pass
+`--finalversion` to use the release version label. Temporary build files are
+created under `build/tmp/`, and Git ignores the entire `build/` directory.
+
+## Build process improvements
+
+### Run pull request jobs locally
+
+Run [act](https://nektosact.com/installation/) from the repository root on
+the host with Docker Engine running. If you use [rootless Podman](#rootless-podman),
+start its API service first.
+
+```sh
+act pull_request -W .github/workflows/ci.yml --list
+act pull_request -W .github/workflows/ci.yml -j build-github-pages \
+    --container-daemon-socket - --container-options-policy allow
+act pull_request -W .github/workflows/ci.yml -j markdown-link-check \
+    --container-daemon-socket - --container-options-policy allow
+```
+
+These options keep the engine socket outside the job containers and let CI
+set the container user.
+
+### PDF artifacts
+
+For the PDF job, select `-j build-pdfs` and add
+`--artifact-server-path "$PWD/build/act-artifacts"` to enable local artifact
+upload. With `act` 0.2.99 the PDFs build and are renamed, then
+`actions/upload-artifact@v7` fails because the local server rejects its
+`mime_type` field. To generate PDFs for local inspection, run
+`./tools/build.sh pdfs --finalversion` in the dev container.
+
+### Rootless Podman
+
+With rootless Podman, start the API service in one terminal with
+`podman system service --time=0 "unix://$XDG_RUNTIME_DIR/acle-act.sock"`.
+In the terminal running `act`, set
+`export DOCKER_HOST="unix://$XDG_RUNTIME_DIR/acle-act.sock"`.
+
+### Test a toolchain change
+
+Follow the [local image instructions](tools/toolchain-image.md#test-a-local-image)
+to run a job against your own image. The candidate image and scheduled scan
+workflows require Docker Buildx.
 
 # Continuous integration
 
-The continuous integration bot executes the script and generates PDFs
-automatically in response to a pull request. You can download the PDFs in the
-`Actions` tab of any pull request.
-
-An additional step uses
-[``markdown-link-check```](https://github.com/tcort/markdown-link-check)
-to check that all the links in the markdown files are resolving
-correctly.
+Pull request CI runs the PDF build, website build, and Markdown link check in
+separate jobs. You can download the PDFs from the workflow run in the Actions
+tab.
 
 Maintainers can find the toolchain publication and security procedures in the
 [toolchain image runbook](tools/toolchain-image.md).
