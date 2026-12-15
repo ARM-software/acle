@@ -104,7 +104,6 @@ ENV BUNDLE_GEMFILE=/opt/acle/Gemfile \
     BUNDLE_FROZEN=true \
     PATH=/opt/acle/link-check/node_modules/.bin:$PATH
 COPY --from=dependencies /opt/acle /opt/acle
-COPY entrypoint.sh /entrypoint.sh
 
 WORKDIR /src
 USER ubuntu
