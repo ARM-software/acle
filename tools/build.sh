@@ -52,7 +52,6 @@ build_pdfs() {
 
     export TMPDIR="$PWD/$work_dir"
     rsvg-convert --format=pdf --output="$logo" Arm_logo_blue_RGB.svg
-    ./tools/hyperref-check.sh "$work_dir" "${pdf_args[@]}"
     ./tools/generate-intrinsics-specs.sh "$work_dir"
     ./tools/generate-pdfs.sh "$work_dir" "${pdf_args[@]}"
 

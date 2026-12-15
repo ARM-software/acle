@@ -29,8 +29,17 @@ generate_pdf_from_md() {
     # Strip the Jekyll table of contents and set the landscape intrinsic tables.
     sed -u ':a;N;$!ba;s/\*\sTOC\n{*{:toc}}*//' "$input" | \
         sed -u "s/<!--latex_geometry_conf-->/$intrinsics_geometry/" | \
-        pandoc "${pandoc_args[@]}" \
-            --resource-path="$(dirname "$input")" -o "$output" "$@"
+        pandoc "${pandoc_args[@]}" --verbose \
+            --resource-path="$(dirname "$input")" -o "$output" "$@" 2>&1 | tee "$work_dir/pandoc.log"
+
+    # pdfTeX reports missing destinations as warnings even when it writes a PDF.
+    awk -v source="$input" '
+        index($0, "pdfTeX warning (dest): name") {
+            print source ": " $0
+            broken = 1
+        }
+        END { if (broken) exit 1 }
+    ' "$work_dir/pandoc.log" >&2
 }
 
 generate_pdf_from_md ./cmse/cmse.md "$work_dir/cmse.pdf" --lua-filter=tools/cmse-pdf-figures.lua
