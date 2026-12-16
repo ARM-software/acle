@@ -2162,7 +2162,7 @@ of half-precision brain floating-point types.
 
 #### Brain 16-bit floating-point matrix multiplication support
 
-These feature's maturity level is [**Alpha**](#maturity-levels).
+This feature's maturity level is [**Alpha**](#maturity-levels).
 
 `__ARM_FEATURE_SVE_B16MM` is defined to `1` if there is hardware
 support for the SVE BF16 matrix multiply extension and if the
