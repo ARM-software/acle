@@ -16,6 +16,8 @@ set -euo pipefail
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+source ./tools/build-sections.sh
+
 # tools/build.sh passes the work directory followed by common Pandoc options.
 work_dir=${1:?Expected a working directory from tools/build.sh}
 shift
@@ -29,7 +31,7 @@ generate_pdf_from_md() {
     export ACLE_TEX_LOG="$PWD/$work_dir/$spec.log"
     local intrinsics_geometry='\\newgeometry{landscape,top=3.7cm,bottom=2.7cm,left=1cm,right=1cm,headsep=1.5cm,footskip=.5cm}'
 
-    echo "Building $spec.pdf"
+    start_section "Build $spec.pdf and check internal links"
     # Strip the Jekyll table of contents and set the landscape intrinsic tables.
     sed -u ':a;N;$!ba;s/\*\sTOC\n{*{:toc}}*//' "$input" | \
         sed -u "s/<!--latex_geometry_conf-->/$intrinsics_geometry/" | \

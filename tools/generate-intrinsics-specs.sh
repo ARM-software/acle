@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -ex
+set -e
 
 # SPDX-FileCopyrightText: Copyright 2021 Arm Limited and/or its affiliates <open-source-office@arm.com>
 # SPDX-License-Identifier: Apache-2.0
@@ -16,6 +16,7 @@ set -ex
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+source ./tools/build-sections.sh
 work_dir=${1:?Expected a working directory from tools/build.sh}
 
 function check_changes() {
@@ -38,7 +39,7 @@ function generate_specs() {
 			    --workflow "$5"
 }
 
-# Generate specs
+start_section 'Check AdvSIMD and MVE Markdown against the intrinsic databases'
 generate_specs ./tools/intrinsic_db/advsimd.csv \
 		   ./tools/intrinsic_db/advsimd_classification.csv \
 		   ./neon_intrinsics/advsimd.template.md \
@@ -55,7 +56,7 @@ generate_specs ./tools/intrinsic_db/mve.csv \
 check_changes "$work_dir/advsimd.new.md" ./neon_intrinsics/advsimd.md
 check_changes "$work_dir/mve.new.md" ./mve_intrinsics/mve.md
 
-# Generate tmp file for pdfs
+start_section 'Generate AdvSIMD and MVE Markdown for PDF rendering'
 generate_specs ./tools/intrinsic_db/mve.csv \
        ./tools/intrinsic_db/mve_classification.csv \
        ./mve_intrinsics/mve.template.md \

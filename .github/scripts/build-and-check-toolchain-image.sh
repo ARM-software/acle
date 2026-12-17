@@ -5,24 +5,7 @@
 
 set -euo pipefail
 
-section_name=
-section_start=0
-
-finish_section() {
-    if [[ -n $section_name ]]; then
-        printf '::endgroup::\n'
-        printf '%s took %ds\n' "$section_name" "$((SECONDS - section_start))"
-    fi
-}
-
-start_section() {
-    finish_section
-    section_name=$1
-    section_start=$SECONDS
-    printf '::group::%s\n' "$section_name"
-}
-
-trap finish_section EXIT
+source ./tools/build-sections.sh
 
 # Prepare the report directory and keep the registry token out of child processes.
 report=$RUNNER_TEMP/toolchain-report
