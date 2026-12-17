@@ -44,6 +44,9 @@ ARG APT_MIRROR
 # Pruning in the apt installation layer keeps the deleted files out of the image.
 # Upgrade packages already present in the base image too, so security fixes are included
 # in the final build.
+# Ubuntu bundles Pebble outside apt, so upgrades cannot patch its embedded Go
+# runtime. The build tools run directly and need no service manager so we remove it.
+
 RUN if [ -n "$APT_MIRROR" ]; then \
         printf '%s\tpriority:1\nhttp://archive.ubuntu.com/ubuntu/\tpriority:2\n' "$APT_MIRROR" > /tmp/acle-mirrors.txt \
         && sed 's|http://archive\.ubuntu\.com/ubuntu/|mirror+file:/tmp/acle-mirrors.txt|' \
@@ -97,14 +100,14 @@ RUN if [ -n "$APT_MIRROR" ]; then \
     && updmap-sys --force \
     && fc-cache -f \
     && rm -rf /var/lib/apt/lists/* \
-    && rm -f /tmp/acle-mirrors.txt /tmp/acle-ubuntu.sources /tmp/acle-apt.conf
+    && rm -f /tmp/acle-mirrors.txt /tmp/acle-ubuntu.sources /tmp/acle-apt.conf \
+    && rm -f /usr/bin/pebble
 
 ENV BUNDLE_GEMFILE=/opt/acle/Gemfile \
     BUNDLE_PATH=/opt/acle/bundle \
     BUNDLE_FROZEN=true \
     PATH=/opt/acle/link-check/node_modules/.bin:$PATH
 COPY --from=dependencies /opt/acle /opt/acle
-COPY entrypoint.sh /entrypoint.sh
 
 WORKDIR /src
 USER ubuntu

@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: Copyright 2026 Arm Limited and/or its affiliates <open-source-office@arm.com>
+# SPDX-License-Identifier: Apache-2.0
+
+set -euo pipefail
+
+# Pandoc passes the expanded TeX file last and removes it after conversion.
+# Save it before compilation so it is available even if pdfLaTeX fails.
+cp -- "${!#}" "$ACLE_TEX_SOURCE"
+
+# Pandoc may run pdfLaTeX several times. Keep only the last pass for link
+# checks and forward the compiler output so Pandoc can diagnose failures.
+pdflatex "$@" 2>&1 | tee "$ACLE_TEX_LOG"

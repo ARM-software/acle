@@ -67,6 +67,7 @@ def main() -> int:
 		str(report_path),
 		"--config",
 		str(CONFIG_FILE),
+		"--",
 		str(markdown_file),
 	]
 
