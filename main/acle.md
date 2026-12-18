@@ -1580,11 +1580,11 @@ AArch64.
 `__ARM_ARCH_PROFILE` is defined to be one of the char literals
 `'A'`, `'R'`, `'M'` or `'S'`, or unset, according to the
 architectural profile of the target. `'S'` indicates the common
-subset of the A and R profiles. The common subset of the A, R and M
+subset of the A and R profiles. The common architecture level of the A, R and M
 profiles is indicated by
 
 ``` c
-  __ARM_ARCH == 7 && !defined (__ARM_ARCH_PROFILE)
+  __ARM_ARCH == 7
 ```
 
 This macro corresponds to the `Tag_CPU_arch_profile` object build
