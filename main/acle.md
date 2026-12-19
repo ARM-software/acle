@@ -180,6 +180,8 @@ See [Changelog for year 2026](#changelog-for-year-2026).
   duplicate decls.
 * Added feature test macro `__ARM_FEATURE_LSCP` for FEAT_LSCP.
 * Extended `__ARM_FEATURE_ATOMICS` to distinguish FEAT_LSE and FEAT_LSE2.
+* Clarified compiler barrier and scheduling barrier semantics for `__dsb()`
+  and `__isb()`.
 
 ### Legacy changelog
 
@@ -3574,6 +3576,11 @@ before the DSB are guaranteed to have completed.
 
 The `__dsb()` intrinsic also acts as a compiler memory barrier of the
 appropriate type.
+The `__dsb()` intrinsic also acts as a compiler barrier of the
+appropriate type. In the narrowest sense, this intrinsic acts as a
+memory barrier so that memory accesses of the specified type do not
+reorder across it; and a scheduling barrier so that surrounding code in
+program order should not be reordered across it.
 
 ``` c
   void __isb(/*constant*/ unsigned int);
@@ -3593,6 +3600,12 @@ order to unify the caches.)
 
 The only supported argument for the `__isb()` intrinsic is 15,
 corresponding to the SY (full system) scope of the ISB instruction.
+
+The `__isb()` intrinsic also acts as a compiler barrier of the
+appropriate type. In the narrowest sense, this intrinsic acts as a
+memory barrier so that memory loads and stores do not reorder across
+it; and a scheduling barrier so that surrounding code in program order
+should not be reordered across it.
 
 ### Examples
 
