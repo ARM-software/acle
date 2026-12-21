@@ -2926,9 +2926,9 @@ following:
 * If a name is not recognized the compiler should ignore it[^fmv-note-ignore].
 
 [^fmv-note-ignore]: The intention is to support the use case of newer code if
-  compiled with an older compiler. The compiler may provide diagnostic messages
-  and could block the compilation (for instance, if the `-pedantic` flag is
-  present).
+    compiled with an older compiler. The compiler may provide diagnostic messages
+    and could block the compilation (for instance, if the `-pedantic` flag is
+    present).
 
 `__HAVE_FUNCTION_MULTI_VERSIONING` is defined to 1 if the
 versioning mechanism described in this section is supported by the
