@@ -2821,7 +2821,7 @@ passed, so no PCS attributes are supported.
 
 The pcs attribute applies to functions and function types.
 Implementations are allowed to treat the procedure call specification as
-part of the type, that is, as a language linkage in the sense of [C++ \#1].
+part of the type, that is, as a language linkage in the sense of C++ \#1.
 
 ## Target selection
 
